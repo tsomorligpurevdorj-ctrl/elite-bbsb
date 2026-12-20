@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Элит Оюу ББСБ</title>
+<meta name="claude:search" content="A formal Mongolian-first website for a licensed non-bank lender in Darkhan, with an English switch. Visitors compare loan products in matching tables, estimate a payment with a calculator, read the application steps, company and licence details and FAQ, and contact a loan officer by phone or Messenger. Shows licence details up front, an eligibility checklist and spots for real photos and reviews. Minimal burgundy and white design with large readable text with a traditional key-pattern border; a lending company website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{
+ color-scheme:light dark;
+ /* colour: brand burgundy (from logo), warm white, charcoal */
+ --brand:#431110; --brand-2:#5c1b19; --brand-soft:light-dark(#f4ebe9,#2a1110);
+ --bg:light-dark(#ffffff,#151111); --card:light-dark(#ffffff,#1d1817); --ink:light-dark(#26211f,#efe8e6);
+ --mute:light-dark(#625956,#b5aaa7); --line:light-dark(#e4dcd8,#3a302e);
+ /* type: one family, modest scale */
+ --font:"Golos Text",system-ui,sans-serif;
+ --f-xs:14px; --f-s:16px; --f-m:19px; --f-l:21px; --f-xl:clamp(26px,3.2vw,32px); --f-xxl:clamp(32px,5vw,48px);
+ /* space & radius */
+ --s1:8px; --s2:12px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:72px;
+ --r:8px; --r-l:12px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--font);overflow-x:clip;padding-bottom:76px}
+@media(min-width:960px){body{padding-bottom:0}}
+html[lang=mn] [lang=en],html[lang=en] [lang=mn]{display:none!important}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:var(--f-xxl)} h2{font-size:var(--f-xl)} h3{font-size:var(--f-l)}
+p{margin:0 0 var(--s3);max-width:64ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.alt{background:var(--bg)}
+.tbd{background:light-dark(#fff1c2,#4b3a05);color:light-dark(#6d4c00,#ffdf8a);border-radius:4px;padding:0 5px;font-style:normal;font-weight:600;white-space:nowrap}
+html[lang=mn] .tbd:empty::after{content:"[шалгах]"}html[lang=en] .tbd:empty::after{content:"[check]"}
+:focus-visible{outline:3px solid #b8434a;outline-offset:2px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);font:600 17px var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.b-main{background:var(--brand);color:#fff}.b-main:hover{background:var(--brand-2)}
+.b-quiet{border-color:var(--line);background:var(--card);color:var(--ink)}.b-quiet:hover{border-color:var(--mute)}
+.btn svg{width:20px;height:20px;flex:none}
+.head{margin-bottom:var(--s5)}
+.head p{color:var(--mute);margin:var(--s2) 0 0}
+
+/* key pattern: used once, under the hero */
+.khee{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M0 14H16M2 14V2H13V10H6V6H9' fill='none' stroke='%23e9d6d3' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center;background-color:var(--brand)}
+
+/* licence strip */
+.strip{background:var(--bg);color:var(--mute);font-size:var(--f-xs);border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;min-height:34px;align-items:center}
+.strip b{color:var(--ink);font-weight:600}
+
+/* key figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s3)}
+.fig{border-left:1px solid var(--line);padding:4px 0 4px var(--s3)}
+.fig b{display:block;font-size:var(--f-l);font-weight:600}
+.fig span{color:var(--mute);font-size:var(--f-s)}
+.figs-note{font-size:var(--f-xs);color:var(--mute);margin:var(--s3) 0 0}
+
+/* eligibility */
+.elig{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.check{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:10px}
+.check li{position:relative;padding-left:30px}
+.check li::before{content:"✓";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+
+/* photos and testimonials */
+.photos{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:var(--s5)}
+.ph{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:var(--r-l);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:var(--f-s);padding:var(--s3)}
+.quotes{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.quote{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s4);background:var(--card);color:var(--mute);font-size:var(--f-s)}
+.quote b{display:block;color:var(--ink);margin-top:var(--s2);font-weight:500}
+
+/* floating contact (desktop) */
+.float{position:fixed;right:24px;bottom:24px;z-index:50;display:none;flex-direction:column;gap:10px}
+.float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px #0000002e}
+.float a svg{width:26px;height:26px}
+.float .fm{background:#0866ff}.float .fcall{background:var(--brand)}
+@media(min-width:960px){.float{display:flex}}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:var(--s3);min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo .mk{height:38px;width:auto;flex:none}.mk-w{display:none}
+:root[data-theme=dark] .mk-b{display:none}:root[data-theme=dark] .mk-w{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mk-b{display:none}:root:not([data-theme=light]) .mk-w{display:block}}
+.logo span{white-space:nowrap}.logo b{font:700 17px/1 var(--font);letter-spacing:.04em;display:block}
+.logo small{display:block;font-size:12px;color:var(--mute);margin-top:4px;font-style:italic}
+.menu{display:none;gap:22px;margin-right:8px}
+.menu a{white-space:nowrap;text-decoration:none;font-size:var(--f-s);font-weight:500;color:var(--mute)}
+.menu a:hover{color:var(--ink)}
+#lang{min-height:40px;min-width:48px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:var(--r);font:600 13px var(--font);cursor:pointer}
+.hcall{display:none}
+#mbtn{min-height:44px;min-width:44px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:var(--r);cursor:pointer;display:grid;place-items:center}
+#mbtn svg{width:22px;height:22px}
+#mnav{border-top:1px solid var(--line);background:var(--card)}
+#mnav a{display:block;padding:14px max(5vw,16px);text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+@media(min-width:1100px){.menu{display:flex}.hcall{display:inline-flex}#mbtn,#mnav{display:none!important}}
+
+/* hero */
+.hero{background:var(--brand);color:#fff}
+.hero .wrap{display:grid;gap:var(--s5);padding-block:clamp(44px,7vw,84px);align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--s7)}}
+.hero p{color:#ead9d6;font-size:var(--f-m);margin:var(--s3) 0 var(--s4)}
+.hero .b-main{background:#fff;color:var(--brand)}.hero .b-main:hover{background:#f4ebe9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:center}
+.hero .link{color:#fff;font-weight:500;text-underline-offset:4px}
+.idcard{border:1px solid #ffffff38;border-radius:var(--r-l);padding:var(--s4)}
+.idcard img{width:150px;height:auto;display:block;margin-bottom:var(--s4)}
+.idcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px var(--s3);margin:0;font-size:var(--f-s)}
+.idcard dt{color:#d2b9b5}.idcard dd{margin:0;font-weight:500}
+.idcard a{color:#fff}
+.idcard .lg-b{display:none!important}.idcard .lg-w{display:block!important}
+.lg-w{display:none!important}:root[data-theme=dark] .lg-b{display:none!important}:root[data-theme=dark] .lg-w{display:block!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-b{display:none!important}:root:not([data-theme=light]) .lg-w{display:block!important}}
+
+/* products */
+.prods{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);display:flex;flex-direction:column}
+.prod .top{padding:var(--s4) var(--s4) var(--s3)}
+.prod .top p{color:var(--mute);font-size:var(--f-s);margin:6px 0 0}
+.prod table{width:100%;border-collapse:collapse;font-size:var(--f-s)}
+.prod td{padding:11px var(--s4);border-top:1px solid var(--line);vertical-align:top}
+.prod td:first-child{color:var(--mute);width:46%}
+.prod td:last-child{font-weight:500}
+.prod .ask{margin:auto var(--s4) var(--s4);padding-top:var(--s3)}
+.prod .ask a{font-weight:600;color:var(--brand);text-underline-offset:4px}
+:root[data-theme=dark] .prod .ask a{color:#e7b3b0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prod .ask a{color:#e7b3b0}}
+.note{font-size:var(--f-s);color:var(--mute);margin-top:var(--s4)}
+
+/* calculator */
+.calcw{display:grid;gap:var(--s5)}
+@media(min-width:960px){.calcw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s4)}
+.field{margin-bottom:var(--s4)}
+.field label,.field .lab{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--f-s);color:var(--mute);margin-bottom:6px}
+.field output{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--brand);height:30px;margin:0}
+select,input:not([type=range]):not([type=checkbox]),textarea{font:16px var(--font);min-height:48px;padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);border-top:1px solid var(--line);padding-top:var(--s3)}
+.result small{display:block;color:var(--mute);font-size:var(--f-xs)}
+.result b{font-size:var(--f-l);font-weight:600}
+.calcw ul{margin:0;padding-left:20px;color:var(--mute);font-size:var(--f-s);display:grid;gap:6px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));counter-reset:n}
+.steps li{border-top:2px solid var(--brand);padding-top:var(--s3)}
+.steps li::before{counter-increment:n;content:counter(n);display:block;font-weight:700;color:var(--brand);font-size:var(--f-l);margin-bottom:6px}
+:root[data-theme=dark] .steps li::before{color:#e7b3b0}
+.steps p{color:var(--mute);margin:6px 0 0;font-size:var(--f-s)}
+
+/* company */
+.co{display:grid;gap:var(--s5)}
+@media(min-width:960px){.co{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.facts{width:100%;border-collapse:collapse;font-size:var(--f-s)}
+.facts td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.facts tr:first-child td{border-top:1px solid var(--line)}
+.facts td:first-child{color:var(--mute);width:42%;padding-right:var(--s3)}
+.facts td:last-child{font-weight:500}
+
+/* faq + contact */
+.fc{display:grid;gap:var(--s6)}
+@media(min-width:960px){.fc{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:22px;color:var(--mute)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);font-size:var(--f-s)}
+.contact{border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);padding:var(--s4)}
+.contact .btns{display:grid;gap:var(--s2);margin:var(--s4) 0}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);font-size:var(--f-s)}
+.contact li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:var(--s2)}
+.contact li span:first-child{color:var(--mute)}.contact li>*{justify-self:start}
+.contact a{text-underline-offset:3px}
+form{display:grid;gap:var(--s3);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
+form[hidden],.done[hidden]{display:none}
+label{display:grid;gap:6px;font-size:var(--f-s);font-weight:500}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--brand)}
+.err{color:#c62828;font-size:var(--f-s);margin:0;min-height:1.2em}
+.done{margin-top:var(--s4);padding:var(--s3);border:1px solid var(--line);border-radius:var(--r)}
+
+/* footer */
+footer{background:var(--brand);color:#d9c3bf;font-size:var(--f-s)}
+footer .lg-b{display:none!important}footer .lg-w{display:block!important}
+footer .cols{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));padding-block:var(--s6)}
+footer img{width:170px;height:auto;display:block;margin-bottom:var(--s3)}
+footer h4{color:#fff;font-size:var(--f-s);font-weight:600;margin:0 0 var(--s2)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .legal{border-top:1px solid #ffffff26;padding-block:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);justify-content:space-between;font-size:var(--f-xs)}
+
+/* mobile contact bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+@media(min-width:960px){.bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+ <span><span lang="mn">Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй</span><span lang="en">Licensed by the Financial Regulatory Commission</span> <b><span lang="mn">2025 оны 85 дугаар тогтоол</span><span lang="en">Resolution No. 85, 2025</span></b></span>
+ <span><span lang="mn">Улсын бүртгэл</span><span lang="en">State reg. no.</span> <b>4294416</b></span>
+</div></div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Элит ББСБ"><img class="mk mk-b" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABQBAMAAABmAw8QAAAAMFBMVEVDERBDERBDERBDERBDERBDERBDERBDERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACXfImyAAAAEHRSTlMB+85OLmuwjQAAAAAAAAAA802HkAAAA6dJREFUeNrFl89v22QYxz+2XzvLtq6exAEhhHpEFKinCmkalVoEh6ECNXAdUiVOnNi/wmFHpBzGESlo6j1SJ64zUqdxWecDqIGyxGika5vY5vD4Z+wk7gHxnpI33zx+/Hm//r6v4X8Y1t0LyW+8Uj9v1E+fmaPaeb12tsW5cwH5LbiIfAUe1P6g1d7QNdAGjavHQOw2lu8AeI3lPQC3KfeWCWix37D6LQCj17SZFYArfNisGeMZwKt9bdioegxgesbQbSTfAYjY5KCJXPUANljjRRMTtC4DDNUSrPUWV38LQKGniBbIHYBt3qfOlRW50RXDrNRSrsx80Aesp+YhEN3+dVH1ZYCQMPfaPLlgvCPwsRaBtK4A2kAtyddplNPVV6WGXnTbHHkA8CmrsEsNyikyZgRwyW+fmvsWwMu51UMAs2cGRBE1D/iU/FuAy2zAnckuwMN5ctURGzhoHt/VlNNmYFTHmFerKPUZGLdh7AL4c5rJMfppML2YDVIwnvbbp9ZjYFBFWaq+AWB5ZiBABeXdmXIHYImxLX8UlPdnyY0OwNvgJDdYRVns3bQA7REcWmoAoLeA6M1+ffXVdCHChEdoZy3WyAOAr4DQPd/K/btX34xgxAd+uXTTAzgygfhlbXXB2JOYEaOf2VMo9amcbhdzNen7fp1cdfP7ClOj/zRVUi9/Mrup7Q9yw47dGvl2tu6oTmqt0C1vgplceQCfZLgSlD7AqCo3AkDz8xCWzPgZYLJVkRe3uyBfnTNKC6tPbXfZhZKUZKuEUi/ltA3AJgWj7+UEinLZ7iQYZeqH99bXv5SLxM6UZz7zAe0EQD2RqWgwHD67/eQbD/jnpFw9yenK83Ag0I1y9ZaZU343uN5OximT0ZEJhDcFsUowepkbCbQ30ij6vDd2vNeCPLn1AsaPxfaBlgXXniRgntwSepJvX3sA0aOdTuaMJdSxvgyYfxaakSX5PhHlOTdxu6E0MHa7eTM7pVwthKhP7ErceDkZdVSU24Uj4e8Wv520+0A8yqqXc/Vq4fPYxpAtQQytAOKP/HyLi34sXSo4dzw7Q6ktOJnryyz7N3xAfz7zDFyQ24x4nGVDufp69Xj0Tpe1/WsAm13p/Yvs0T2sln8KTm+3k2yCGqT7/8xh/KXZgPUH6DPfJ4pZpADOHdCT537eGDsSTCJ3Fr7nBGKBB6Albpw71HGyP6OnATFvTLbS84Qup4YFY0VcuY9Sf19fLH/IvdcB8/l/++r4Lx2RAlPJYsK4AAAAAElFTkSuQmCC"><img class="mk mk-w" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABQBAMAAABmAw8QAAAAMFBMVEX///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxs2SiAAAAEHRSTlMB+85OLmuwjQAAAAAAAAAA802HkAAAA6dJREFUeNrFl89v22QYxz+2XzvLtq6exAEhhHpEFKinCmkalVoEh6ECNXAdUiVOnNi/wmFHpBzGESlo6j1SJ64zUqdxWecDqIGyxGika5vY5vD4Z+wk7gHxnpI33zx+/Hm//r6v4X8Y1t0LyW+8Uj9v1E+fmaPaeb12tsW5cwH5LbiIfAUe1P6g1d7QNdAGjavHQOw2lu8AeI3lPQC3KfeWCWix37D6LQCj17SZFYArfNisGeMZwKt9bdioegxgesbQbSTfAYjY5KCJXPUANljjRRMTtC4DDNUSrPUWV38LQKGniBbIHYBt3qfOlRW50RXDrNRSrsx80Aesp+YhEN3+dVH1ZYCQMPfaPLlgvCPwsRaBtK4A2kAtyddplNPVV6WGXnTbHHkA8CmrsEsNyikyZgRwyW+fmvsWwMu51UMAs2cGRBE1D/iU/FuAy2zAnckuwMN5ctURGzhoHt/VlNNmYFTHmFerKPUZGLdh7AL4c5rJMfppML2YDVIwnvbbp9ZjYFBFWaq+AWB5ZiBABeXdmXIHYImxLX8UlPdnyY0OwNvgJDdYRVns3bQA7REcWmoAoLeA6M1+ffXVdCHChEdoZy3WyAOAr4DQPd/K/btX34xgxAd+uXTTAzgygfhlbXXB2JOYEaOf2VMo9amcbhdzNen7fp1cdfP7ClOj/zRVUi9/Mrup7Q9yw47dGvl2tu6oTmqt0C1vgplceQCfZLgSlD7AqCo3AkDz8xCWzPgZYLJVkRe3uyBfnTNKC6tPbXfZhZKUZKuEUi/ltA3AJgWj7+UEinLZ7iQYZeqH99bXv5SLxM6UZz7zAe0EQD2RqWgwHD67/eQbD/jnpFw9yenK83Ag0I1y9ZaZU343uN5OximT0ZEJhDcFsUowepkbCbQ30ij6vDd2vNeCPLn1AsaPxfaBlgXXniRgntwSepJvX3sA0aOdTuaMJdSxvgyYfxaakSX5PhHlOTdxu6E0MHa7eTM7pVwthKhP7ErceDkZdVSU24Uj4e8Wv520+0A8yqqXc/Vq4fPYxpAtQQytAOKP/HyLi34sXSo4dzw7Q6ktOJnryyz7N3xAfz7zDFyQ24x4nGVDufp69Xj0Tpe1/WsAm13p/Yvs0T2sln8KTm+3k2yCGqT7/8xh/KXZgPUH6DPfJ4pZpADOHdCT537eGDsSTCJ3Fr7nBGKBB6Albpw71HGyP6OnATFvTLbS84Qup4YFY0VcuY9Sf19fLH/IvdcB8/l/++r4Lx2RAlPJYsK4AAAAAElFTkSuQmCC"><span><b>ЭЛИТ ББСБ</b><small>Ээлтэй санхүүжилт</small></span></a>
+  <nav class="menu" aria-label="Main">
+   <a href="#loans"><span lang="mn">Зээл</span><span lang="en">Loans</span></a>
+   <a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a>
+   <a href="#company"><span lang="mn">Байгууллага</span><span lang="en">Company</span></a>
+   <a href="#faq"><span lang="mn">Асуулт</span><span lang="en">FAQ</span></a>
+   <a href="#contact"><span lang="mn">Холбоо барих</span><span lang="en">Contact</span></a>
+  </nav>
+  <a class="btn b-main hcall tel" href="tel:+97677338929"><span lang="mn">Залгах: 7733-8929</span><span lang="en">Call 7733-8929</span></a>
+  <button id="lang" type="button" aria-label="Change language">EN</button>
+  <button id="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+ <nav id="mnav" hidden aria-label="Mobile">
+  <a href="#loans"><span lang="mn">Зээлийн бүтээгдэхүүн</span><span lang="en">Loan products</span></a>
+  <a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a>
+  <a href="#eligibility"><span lang="mn">Шаардлага, бичиг баримт</span><span lang="en">Who qualifies</span></a>
+  <a href="#process"><span lang="mn">Зээл авах журам</span><span lang="en">How to apply</span></a>
+  <a href="#company"><span lang="mn">Байгууллага, тусгай зөвшөөрөл</span><span lang="en">Company and licence</span></a>
+  <a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a>
+  <a href="#contact"><span lang="mn">Холбоо барих</span><span lang="en">Contact</span></a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1><span lang="mn">Дархан дахь зээлийн үйлчилгээ</span><span lang="en">Lending services in Darkhan</span></h1>
+   <p lang="mn">Элит ББСБ нь Дархан-Уул аймгийн иргэн, малчин, тариаланч, жижиг бизнест Санхүүгийн зохицуулах хорооны тусгай зөвшөөрлийн дагуу зээл олгодог.</p>
+   <p lang="en">Elite NBFI provides loans to individuals, herders, farmers and small businesses in Darkhan-Uul, under a licence from the Financial Regulatory Commission.</p>
+   <div class="acts">
+    <a class="btn b-main" href="#loans"><span lang="mn">Зээлийн бүтээгдэхүүнтэй танилцах</span><span lang="en">View loan products</span></a>
+    <a class="link" href="#calc"><span lang="mn">Сарын төлбөрөө тооцоолох</span><span lang="en">Calculate my payment</span></a>
+   </div>
+  </div>
+  <div class="idcard">
+   <img class="lg-b" alt="Элит ББСБ, Ээлтэй санхүүжилт" src="data:image/png;base64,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"><img class="lg-w" alt="Элит ББСБ, Ээлтэй санхүүжилт" src="data:image/png;base64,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">
+   <dl>
+    <dt lang="mn">Улсын бүртгэл</dt><dt lang="en">State reg. no.</dt><dd>4294416</dd>
+    <dt lang="mn">Тусгай зөвшөөрөл</dt><dt lang="en">Licence</dt><dd><span lang="mn">СЗХ, зээлийн үйл ажиллагаа</span><span lang="en">FRC, lending</span></dd>
+    <dt lang="mn">Утас</dt><dt lang="en">Phone</dt><dd><a class="tel" href="tel:+97677338929">7733-8929</a></dd>
+    <dt lang="mn">Хаяг</dt><dt lang="en">Address</dt><dd><span lang="mn">Олон улсын худалдааны төв, Дархан</span><span lang="en">International Trade Centre, Darkhan</span></dd>
+   </dl>
+  </div>
+ </div>
+ <div class="khee"></div>
+</section>
+
+<section class="band" aria-label="Key facts">
+ <div class="wrap">
+  <div class="figs">
+   <div class="fig"><b><i class="tbd"></i></b><span lang="mn">Үйл ажиллагаа явуулсан жил</span><span lang="en">Years in operation</span></div>
+   <div class="fig"><b><i class="tbd"></i></b><span lang="mn">Олгосон зээлийн тоо</span><span lang="en">Loans issued</span></div>
+   <div class="fig"><b><i class="tbd"></i></b><span lang="mn">Шийдвэр гаргах хугацаа</span><span lang="en">Time to a decision</span></div>
+   <div class="fig"><b>6</b><span lang="mn">Зээлийн төрөл</span><span lang="en">Loan types</span></div>
+  </div>
+  <p class="figs-note" lang="mn">Тоонуудыг байгууллагаас баталгаажуулсны дараа оруулна.</p>
+  <p class="figs-note" lang="en">Figures are added once confirmed by the company.</p>
+ </div>
+</section>
+
+<section class="band" id="loans">
+ <div class="wrap">
+  <div class="head">
+   <h2><span lang="mn">Зээлийн бүтээгдэхүүн</span><span lang="en">Loan products</span></h2>
+   <p lang="mn">Бүтээгдэхүүн бүрийн нөхцөлийг ижил дарааллаар харуулав.</p>
+   <p lang="en">Each product shows the same terms in the same order.</p>
+  </div>
+  <div class="prods" id="prods"></div>
+  <p class="note" lang="mn">Зээлийн жилийн бодит хүү болон бүх нөхцөлийг гэрээ байгуулахаас өмнө бичгээр танилцуулна.</p>
+  <p class="note" lang="en">The effective annual rate and all terms are given to you in writing before you sign a contract.</p>
+ </div>
+</section>
+
+<section class="band alt" id="calc">
+ <div class="wrap calcw">
+  <div>
+   <h2><span lang="mn">Төлбөрийн тооцоолуур</span><span lang="en">Payment calculator</span></h2>
+   <p style="margin-top:var(--s3);color:var(--mute)" lang="mn">Сарын төлбөрийн ойролцоо дүнг харах туслах хэрэгсэл.</p>
+   <p style="margin-top:var(--s3);color:var(--mute)" lang="en">A tool to see a rough monthly payment.</p>
+   <ul lang="mn">
+    <li>Тэнцүү сарын төлбөрийн аргаар тооцно.</li>
+    <li>Таны оруулсан хүү бол таамаг, санал биш.</li>
+    <li>Шимтгэл, бусад зардлыг оруулаагүй.</li>
+    <li>Эцсийн нөхцөл зээлийн гэрээгээр тогтоогдоно.</li>
+   </ul>
+   <ul lang="en">
+    <li>Uses equal monthly payments.</li>
+    <li>The rate you enter is an assumption, not an offer.</li>
+    <li>Fees and other costs are not included.</li>
+    <li>Final terms are set in the loan contract.</li>
+   </ul>
+  </div>
+  <div class="calc">
+   <div class="field">
+    <label for="camt"><span><span lang="mn">Зээлийн дүн</span><span lang="en">Loan amount</span></span><output id="oamt" for="camt"></output></label>
+    <input type="range" id="camt" min="500000" max="50000000" step="500000" value="5000000">
+   </div>
+   <div class="field">
+    <label for="cterm"><span><span lang="mn">Хугацаа</span><span lang="en">Term</span></span><output id="oterm" for="cterm"></output></label>
+    <input type="range" id="cterm" min="1" max="36" step="1" value="12">
+   </div>
+   <div class="field">
+    <label for="crate"><span lang="mn">Сарын хүү, % (таны таамаг)</span><span lang="en">Monthly rate, % (your assumption)</span></label>
+    <input id="crate" type="number" inputmode="decimal" min="0" max="10" step="0.1">
+   </div>
+   <div class="result" aria-live="polite">
+    <div><small lang="mn">Сарын төлбөр</small><small lang="en">Monthly payment</small><b id="rpay">—</b></div>
+    <div><small lang="mn">Нийт төлөх (шимтгэлгүй)</small><small lang="en">Total repaid (before fees)</small><b id="rtot">—</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="eligibility">
+ <div class="wrap">
+  <div class="head">
+   <h2><span lang="mn">Шаардлага ба бичиг баримт</span><span lang="en">Who qualifies and what to bring</span></h2>
+   <p lang="mn">Хүсэлт гаргахаасаа өмнө шалгаарай. Жагсаалтыг байгууллагаас баталгаажуулна.</p>
+   <p lang="en">Check before you apply. The list will be confirmed by the company.</p>
+  </div>
+  <div class="elig">
+   <div><h3><span lang="mn">Хэн зээл авах боломжтой</span><span lang="en">Who can apply</span></h3>
+    <ul class="check">
+     <li><span lang="mn">18 нас хүрсэн Монгол Улсын иргэн</span><span lang="en">Mongolian citizen aged 18 or over</span> <i class="tbd"></i></li>
+     <li><span lang="mn">Тогтмол орлоготой эсвэл үйл ажиллагаа явуулдаг</span><span lang="en">Regular income or an active business</span> <i class="tbd"></i></li>
+     <li><span lang="mn">Зээлийн мэдээллийн санд хугацаа хэтэрсэн зээлгүй</span><span lang="en">No overdue loans at the credit bureau</span> <i class="tbd"></i></li>
+     <li><span lang="mn">Бизнесийн зээлд: улсын бүртгэлтэй аж ахуйн нэгж</span><span lang="en">For business loans: a registered company</span> <i class="tbd"></i></li>
+    </ul>
+   </div>
+   <div><h3><span lang="mn">Бүрдүүлэх бичиг баримт</span><span lang="en">Documents to bring</span></h3>
+    <ul class="check">
+     <li><span lang="mn">Иргэний үнэмлэх</span><span lang="en">National ID card</span> <i class="tbd"></i></li>
+     <li><span lang="mn">Орлогын баталгаа (цалингийн тодорхойлолт, дансны хуулга)</span><span lang="en">Proof of income (salary letter, bank statement)</span> <i class="tbd"></i></li>
+     <li><span lang="mn">Барьцаа хөрөнгийн бичиг баримт (шаардлагатай бол)</span><span lang="en">Collateral documents (if needed)</span> <i class="tbd"></i></li>
+     <li><span lang="mn">Малчинд: малын тооллогын лавлагаа</span><span lang="en">For herders: livestock census record</span> <i class="tbd"></i></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="wrap">
+  <div class="head"><h2><span lang="mn">Зээл авах журам</span><span lang="en">How to apply</span></h2></div>
+  <ol class="steps">
+   <li><h3 lang="mn">Холбогдох</h3><h3 lang="en">Get in touch</h3><p lang="mn">7733-8929 дугаарт залгах эсвэл Messenger-ээр бичиж, хэрэгцээгээ хэлнэ.</p><p lang="en">Call 7733-8929 or write on Messenger and tell us what you need.</p></li>
+   <li><h3 lang="mn">Бичиг баримт бүрдүүлэх</h3><h3 lang="en">Provide documents</h3><p lang="mn">Зээлийн ажилтан шаардлагатай бичиг баримтыг танилцуулна.</p><p lang="en">A loan officer tells you which documents are needed.</p></li>
+   <li><h3 lang="mn">Нөхцөлтэй танилцах</h3><h3 lang="en">Review the terms</h3><p lang="mn">Хүү, шимтгэл, төлбөрийн хуваарийг бичгээр авч танилцана.</p><p lang="en">You receive the rate, fees and repayment schedule in writing.</p></li>
+   <li><h3 lang="mn">Гэрээ байгуулах</h3><h3 lang="en">Sign the contract</h3><p lang="mn">Гэрээ байгуулсны дараа зээлийг олгоно.</p><p lang="en">The loan is paid out after the contract is signed.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="company">
+ <div class="wrap co">
+  <div>
+   <h2><span lang="mn">Байгууллага ба тусгай зөвшөөрөл</span><span lang="en">Company and licence</span></h2>
+   <p style="margin-top:var(--s3)" lang="mn">Элит Оюу ББСБ ХХК нь Дархан хотод төвтэй, Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй, зөвхөн зээлийн үйл ажиллагаа эрхэлдэг банк бус санхүүгийн байгууллага юм. <i class="tbd">байгуулагдсан он</i></p>
+   <p style="margin-top:var(--s3)" lang="en">Elite Oyu NBFI LLC is a non-bank financial institution based in Darkhan, licensed by the Financial Regulatory Commission for lending only. <i class="tbd">year founded</i></p>
+   <p><a href="https://www.frc.mn" target="_blank" rel="noopener"><span lang="mn">Санхүүгийн зохицуулах хорооны цахим хуудас</span><span lang="en">Financial Regulatory Commission website</span></a> <i class="tbd" lang="mn">бүртгэлийн шууд холбоос</i><i class="tbd" lang="en">direct record link</i></p>
+  </div>
+  <table class="facts">
+   <tr><td><span lang="mn">Албан ёсны нэр</span><span lang="en">Legal name</span></td><td>Элит Оюу ББСБ ХХК</td></tr>
+   <tr><td><span lang="mn">Улсын бүртгэлийн дугаар</span><span lang="en">State registration no.</span></td><td>4294416</td></tr>
+   <tr><td><span lang="mn">Тусгай зөвшөөрөл</span><span lang="en">Licence</span></td><td><span lang="mn">СЗХ-ны 2025 оны 85 дугаар тогтоол</span><span lang="en">FRC Resolution No. 85 of 2025</span> <i class="tbd"></i></td></tr>
+   <tr><td><span lang="mn">Зөвшөөрөгдсөн үйл ажиллагаа</span><span lang="en">Permitted activity</span></td><td><span lang="mn">Зээл</span><span lang="en">Lending</span></td></tr>
+   <tr><td><span lang="mn">Удирдлага</span><span lang="en">Management</span></td><td>Э.Оюун-Эрдэнэ <i class="tbd" lang="mn">албан тушаал</i><i class="tbd" lang="en">job title</i></td></tr>
+   <tr><td><span lang="mn">Төв оффис</span><span lang="en">Head office</span></td><td><span lang="mn">Дархан-Уул аймаг, Олон улсын худалдааны төв, <i class="tbd">давхар, тоот</i></span><span lang="en">International Trade Centre, Darkhan-Uul, <i class="tbd">floor, room</i></span></td></tr>
+   <tr><td><span lang="mn">Салбар</span><span lang="en">Branch</span></td><td><i class="tbd" lang="mn">хаяг</i><i class="tbd" lang="en">address</i></td></tr>
+   <tr><td><span lang="mn">Ажлын цаг</span><span lang="en">Opening hours</span></td><td><i class="tbd"></i></td></tr>
+  </table>
+ </div>
+ <div class="wrap">
+  <div class="photos">
+   <div class="ph"><span lang="mn">Оффисын гадна талын зураг</span><span lang="en">Photo: office entrance</span></div>
+   <div class="ph"><span lang="mn">Үйлчилгээний танхимын зураг</span><span lang="en">Photo: service area</span></div>
+   <div class="ph"><span lang="mn">Хамт олны зураг</span><span lang="en">Photo: our team</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="reviews">
+ <div class="wrap">
+  <div class="head">
+   <h2><span lang="mn">Харилцагчдын сэтгэгдэл</span><span lang="en">What customers say</span></h2>
+   <p lang="mn">Зөвхөн харилцагчийн зөвшөөрөлтэй, бодит сэтгэгдлийг оруулна.</p>
+   <p lang="en">Only real reviews, shared with the customer's permission.</p>
+  </div>
+  <div class="quotes">
+   <div class="quote"><i class="tbd" lang="mn">харилцагчийн сэтгэгдэл</i><i class="tbd" lang="en">customer review</i><b><i class="tbd" lang="mn">нэр, зээлийн төрөл</i><i class="tbd" lang="en">name, loan type</i></b></div>
+   <div class="quote"><i class="tbd" lang="mn">харилцагчийн сэтгэгдэл</i><i class="tbd" lang="en">customer review</i><b><i class="tbd" lang="mn">нэр, зээлийн төрөл</i><i class="tbd" lang="en">name, loan type</i></b></div>
+   <div class="quote"><i class="tbd" lang="mn">харилцагчийн сэтгэгдэл</i><i class="tbd" lang="en">customer review</i><b><i class="tbd" lang="mn">нэр, зээлийн төрөл</i><i class="tbd" lang="en">name, loan type</i></b></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap fc">
+  <div>
+   <h2><span lang="mn">Түгээмэл асуулт</span><span lang="en">Frequently asked questions</span></h2>
+   <div style="margin-top:var(--s4)" id="faqs"></div>
+  </div>
+  <div class="contact" id="contact">
+   <h2><span lang="mn">Зээлийн ажилтантай холбогдох</span><span lang="en">Contact a loan officer</span></h2>
+   <div class="btns">
+    <a class="btn b-main tel" href="tel:+97677338929"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg><span lang="mn">Залгах: 7733-8929</span><span lang="en">Call 7733-8929</span></a>
+    <a class="btn b-quiet fb" href="https://m.me/61558760137246" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg><span lang="mn">Messenger-ээр бичих</span><span lang="en">Write on Messenger</span></a>
+   </div>
+   <ul>
+    <li><span lang="mn">Утас</span><span lang="en">Phone</span><a class="tel" href="tel:+97677338929">7733-8929</a></li>
+    <li><span lang="mn">И-мэйл</span><span lang="en">Email</span><a href="mailto:eliteoyu@gmail.com">eliteoyu@gmail.com</a></li>
+    <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61558760137246" target="_blank" rel="noopener">Элит ББСБ</a></li>
+    <li><span lang="mn">Хаяг</span><span lang="en">Address</span><span><span lang="mn">Олон улсын худалдааны төв, Дархан</span><span lang="en">International Trade Centre, Darkhan</span></span></li>
+    <li><span lang="mn">Ажлын цаг</span><span lang="en">Hours</span><i class="tbd"></i></li>
+   </ul>
+
+   <!-- Online request form: shown only when FORMSPREE_ID is set in the script below -->
+   <form id="f" novalidate hidden>
+    <h3><span lang="mn">Холбогдох хүсэлт үлдээх</span><span lang="en">Request a call back</span></h3>
+    <label for="nm"><span lang="mn">Нэр</span><span lang="en">Name</span><input id="nm" name="name" autocomplete="name"></label>
+    <label for="ph"><span lang="mn">Утасны дугаар</span><span lang="en">Phone number</span><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label for="lt"><span lang="mn">Сонирхож буй зээл</span><span lang="en">Loan of interest</span><select id="lt" name="loan_type"></select></label>
+    <label class="chk" for="ok"><input type="checkbox" id="ok" name="consent"><span><span lang="mn">Миний нэр, утасны дугаарыг зөвхөн надтай холбогдоход ашиглахыг зөвшөөрч байна.</span><span lang="en">I agree that my name and phone are used only to contact me.</span> <a href="#" id="privacy"><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></a></span></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="btn b-main" type="submit"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Send request</span></button>
+   </form>
+   <div class="done" id="done" hidden role="status">
+    <b><span lang="mn">Хүсэлт илгээгдлээ.</span><span lang="en">Request sent.</span></b>
+    <span lang="mn">Зээлийн ажилтан тантай холбогдоно.</span><span lang="en">A loan officer will contact you.</span>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <img class="lg-b" alt="Элит ББСБ, Ээлтэй санхүүжилт" src="data:image/png;base64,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"><img class="lg-w" alt="Элит ББСБ, Ээлтэй санхүүжилт" src="data:image/png;base64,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">
+    <p lang="mn">Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй банк бус санхүүгийн байгууллага.</p>
+    <p lang="en">Non-bank financial institution licensed by the Financial Regulatory Commission.</p>
+   </div>
+   <div><h4 lang="mn">Зээл</h4><h4 lang="en">Loans</h4><ul id="flinks"></ul></div>
+   <div><h4 lang="mn">Мэдээлэл</h4><h4 lang="en">Information</h4><ul>
+    <li><a href="#process"><span lang="mn">Зээл авах журам</span><span lang="en">How to apply</span></a></li>
+    <li><a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a></li>
+    <li><a href="#company"><span lang="mn">Тусгай зөвшөөрөл</span><span lang="en">Licence</span></a></li>
+    <li><a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a></li>
+   </ul></div>
+   <div><h4 lang="mn">Холбоо барих</h4><h4 lang="en">Contact</h4><ul>
+    <li><a class="tel" href="tel:+97677338929">7733-8929</a></li>
+    <li><a href="mailto:eliteoyu@gmail.com">eliteoyu@gmail.com</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61558760137246" target="_blank" rel="noopener">Facebook: Элит ББСБ</a></li>
+    <li><span lang="mn">Олон улсын худалдааны төв, Дархан</span><span lang="en">International Trade Centre, Darkhan</span></li>
+   </ul></div>
+  </div>
+  <div class="legal">
+   <span>© 2026 Элит Оюу ББСБ ХХК · <span lang="mn">Улсын бүртгэл</span><span lang="en">State reg.</span> 4294416</span>
+   <span lang="mn">Зээл авахаасаа өмнө гэрээний нөхцөлтэй сайтар танилцана уу.</span><span lang="en">Please read the contract terms carefully before borrowing.</span>
+  </div>
+ </div>
+</footer>
+
+<div class="float">
+ <a class="fm fb" href="https://m.me/61558760137246" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg></a>
+ <a class="fcall tel" href="tel:+97677338929" aria-label="7733-8929"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></a>
+</div>
+<div class="bar">
+ <a class="btn b-main tel" href="tel:+97677338929"><span lang="mn">Залгах 7733-8929</span><span lang="en">Call 7733-8929</span></a>
+ <a class="btn b-quiet fb" href="https://m.me/61558760137246" target="_blank" rel="noopener"><span lang="mn">Messenger-ээр асуух</span><span lang="en">Ask on Messenger</span></a>
+</div>
+
+<script>
+{
+/* ================= SETTINGS =================
+   FORMSPREE_ID : form id from formspree.io. Leave "" until the form is set up and tested;
+                  while empty, the online form is hidden and only phone/Messenger are shown.
+   PRIVACY_URL  : link to the plain-language privacy notice (needed before turning the form on).
+   Loans: fill amount, term, rate (with its period, e.g. "2.5% сард"), fees, collateral.
+   null shows [шалгах]. Use "Хүсэлт гаргагчаас хамаарна" / "Depends on the applicant" if it varies. */
+const FORMSPREE_ID = "";
+const PRIVACY_URL = "";
+
+const loans = [
+ {k:'cons', mn:'Хэрэглээний зээл', en:'Consumer loan', dmn:'Гэр бүлийн хэрэгцээ, Цагаан сар зэрэг баярын зардалд.', den:'For family needs and holiday costs such as Tsagaan Sar.',
+  amount:null, term:null, rate:null, fees:null, collateral:null},
+ {k:'herd', mn:'Малчин, тариаланчийн зээл', en:'Herder and farm loan', dmn:'Тариалалт, ургац хураалт, өвөлжилт, малын тэжээлд.', den:'For sowing, harvest, wintering and fodder.',
+  amount:null, term:null, rate:null, fees:null, collateral:null},
+ {k:'biz', mn:'Жижиг бизнесийн зээл', en:'Small business loan', dmn:'Бараа материал, эргэлтийн хөрөнгөд.', den:'For stock and working capital.',
+  amount:null, term:null, rate:null, fees:null, collateral:null},
+ {k:'equip', mn:'Тоног төхөөрөмжийн зээл', en:'Equipment loan', dmn:'Техник, машин, тоног төхөөрөмж худалдан авахад.', den:'For buying machinery, vehicles and equipment.',
+  amount:null, term:null, rate:null, fees:null, collateral:null}
+];
+const rows = [['amount','Зээлийн дүн','Amount range'],['term','Хугацаа','Repayment term'],['rate','Хүү ба хугацаа','Interest rate and period'],['fees','Шимтгэл','Fees'],['collateral','Барьцаа','Collateral']];
+const T = '<i class="tbd"></i>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮';
+
+$('prods').innerHTML = loans.map(l => `
+ <article class="prod">
+  <div class="top"><h3><span lang="mn">${l.mn}</span><span lang="en">${l.en}</span></h3><p><span lang="mn">${l.dmn}</span><span lang="en">${l.den}</span></p></div>
+  <table>${rows.map(r => `<tr><td><span lang="mn">${r[1]}</span><span lang="en">${r[2]}</span></td><td>${l[r[0]] == null ? T : esc(l[r[0]])}</td></tr>`).join('')}</table>
+  <div class="ask"><a href="#contact" data-pick="${l.k}"><span lang="mn">Энэ зээлийг хүсэх</span><span lang="en">Request this loan</span></a></div>
+ </article>`).join('') + `
+ <article class="prod"><div class="top"><h3><span lang="mn">Бусад зээл</span><span lang="en">Other loans</span></h3><p><span lang="mn">Нийт 6 төрлийн зээлийн үлдсэн 2.</span><span lang="en">The remaining 2 of 6 loan types.</span> ${T}</p></div></article>`;
+$('flinks').innerHTML = loans.map(l => `<li><a href="#loans"><span lang="mn">${l.mn}</span><span lang="en">${l.en}</span></a></li>`).join('');
+
+const faqs = [
+ ['Хэн зээл авч болох вэ?','Who can apply?',T,T],
+ ['Ямар бичиг баримт шаардлагатай вэ?','Which documents are needed?',T,T],
+ ['Барьцаа шаардлагатай юу?','Is collateral required?',T,T],
+ ['Зээлээ хугацаанаас өмнө төлж болох уу?','Can I repay early?',T,T],
+ ['Зээлийн мэдээллийн санд лавлагаа авдаг уу?','Do you check the credit bureau?',T,T]
+];
+$('faqs').innerHTML = faqs.map(f => `<details><summary><span lang="mn">${f[0]}</span><span lang="en">${f[1]}</span></summary><p><span lang="mn">${f[2]}</span><span lang="en">${f[3]}</span></p></details>`).join('');
+
+/* calculator */
+function calc(){
+ const L = document.documentElement.lang;
+ const P = +$('camt').value, n = +$('cterm').value, raw = $('crate').value, r = parseFloat(raw) / 100;
+ $('oamt').textContent = fmt(P);
+ $('oterm').textContent = n + (L === 'mn' ? ' сар' : (n === 1 ? ' month' : ' months'));
+ if (raw === '' || !(r >= 0)) { $('rpay').textContent = '—'; $('rtot').textContent = '—'; return; }
+ const m = r === 0 ? P / n : P * r / (1 - (1 + r) ** -n);
+ $('rpay').textContent = fmt(m); $('rtot').textContent = fmt(m * n);
+}
+['camt','cterm','crate'].forEach(id => $(id).addEventListener('input', calc));
+
+/* language */
+const sel = $('lt');
+function setLang(L){
+ document.documentElement.lang = L;
+ $('lang').textContent = L === 'mn' ? 'EN' : 'МН';
+ document.title = L === 'mn' ? 'Элит Оюу ББСБ' : 'Elite Oyu NBFI';
+ $('crate').placeholder = L === 'mn' ? 'Таны таамаг' : 'Your assumption';
+ const v = sel.value;
+ sel.innerHTML = `<option value="">${L === 'mn' ? 'Сонгоно уу' : 'Choose'}</option>` + loans.map(l => `<option value="${l.k}">${l[L]}</option>`).join('');
+ sel.value = v;
+ calc();
+ try { localStorage.setItem('eo-lang', L); } catch(e) {}
+}
+let start = 'mn';
+try { start = location.hash === '#en' ? 'en' : (localStorage.getItem('eo-lang') || 'mn'); } catch(e) {}
+setLang(start);
+$('lang').addEventListener('click', () => setLang(document.documentElement.lang === 'mn' ? 'en' : 'mn'));
+
+/* mobile menu */
+const mb = $('mbtn'), mn = $('mnav');
+mb.addEventListener('click', () => { const o = mn.hidden; mn.hidden = !o; mb.setAttribute('aria-expanded', String(o)); });
+mn.addEventListener('click', e => { if (e.target.closest('a')) { mn.hidden = true; mb.setAttribute('aria-expanded', 'false'); } });
+
+document.addEventListener('click', e => { const a = e.target.closest('[data-pick]'); if (a) sel.value = a.dataset.pick; });
+
+/* online form: only when a tested receiving form exists */
+const f = $('f'), err = $('err');
+if (FORMSPREE_ID) f.hidden = false;
+if (PRIVACY_URL) $('privacy').href = PRIVACY_URL;
+f.addEventListener('submit', async e => {
+ e.preventDefault();
+ const mnL = document.documentElement.lang === 'mn';
+ let msg = '';
+ if (!$('nm').value.trim()) msg = mnL ? 'Нэрээ бичнэ үү.' : 'Enter your name.';
+ else if ($('ph').value.replace(/\D/g, '').length < 8) msg = mnL ? 'Утасны дугаараа 8 оронтойгоор бичнэ үү.' : 'Enter an 8-digit phone number.';
+ else if (!$('ok').checked) msg = mnL ? 'Зөвшөөрлийн нүдийг чагтална уу.' : 'Tick the consent box.';
+ err.textContent = msg;
+ if (msg || !FORMSPREE_ID) return;
+ let ok = false;
+ try { const r = await fetch('https://formspree.io/f/' + encodeURIComponent(FORMSPREE_ID), {method:'POST', headers:{Accept:'application/json'}, body:new FormData(f)}); ok = r.ok; } catch(x) {}
+ if (!ok) { err.textContent = mnL ? 'Хүсэлт илгээгдсэнгүй. 7733-8929 дугаарт залгана уу.' : 'The request was not sent. Please call 7733-8929.'; return; }
+ f.reset(); f.hidden = true; $('done').hidden = false;
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
