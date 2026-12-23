@@ -26,7 +26,6 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Элит ББСБ">
-<meta name="claude:search" content="A formal Mongolian-first website for a licensed non-bank lender in Darkhan, with an English switch. Visitors compare loan products in matching tables, estimate a payment with a calculator, read the application steps, company and licence details and FAQ, and contact a loan officer by phone or Messenger. Shows licence details up front, an eligibility checklist and spots for real photos and reviews. Minimal burgundy and white design with large readable text with a traditional key-pattern border; a lending company website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -244,11 +243,6 @@ html.newyear .ny{display:block}
 html.newyear .snow{display:block}
 .hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:1}
 .nyoffer{display:none}
-.offer{background:#f3c969;color:#2d0b0a;text-align:center;font-size:var(--f-s);padding:9px 16px;line-height:1.5}
-.offer[hidden],.offerbox[hidden]{display:none}.offer a{color:#2d0b0a;font-weight:600;margin-left:6px;text-underline-offset:3px}
-.offer s,.prod s{opacity:.6}.off{color:#b3261e;font-size:1.1em}.offt{display:block;color:var(--mute);font-size:var(--f-xs)}
-.offerbox{margin-top:var(--s5);background:light-dark(#fff8e6,#2a2210);border:1px solid #e5c060;border-left:6px solid #e5a823;border-radius:var(--r-l);padding:var(--s4)}
-.offerbox ul{margin:var(--s2) 0 0;padding-left:1.2em}.offerbox li{margin:6px 0}
 .ltypes{display:flex;flex-wrap:wrap;gap:8px}
 .ltypes button{font:inherit;font-size:var(--f-s);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
 .ltypes button[aria-checked=true]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -256,7 +250,7 @@ html.newyear .snow{display:block}
 .result b{font-size:var(--f-m);line-height:1.35}
 
 /* ===== dark mode readability + phone bar fit ===== */
-.prod .rb b,.prod .ic,.prod .more summary,.elig2 summary,.steps li::before,.prod .ask a,.offerbox h3,.calc .big,.res b{color:light-dark(var(--brand),#f1d9d5)}
+.prod .rb b,.prod .ic,.prod .more summary,.elig2 summary,.steps li::before,.prod .ask a,.calc .big,.res b{color:light-dark(var(--brand),#f1d9d5)}
 .prod .ic{background:light-dark(var(--brand-soft),#3a1d1b)}
 .steps li{border-top-color:light-dark(var(--brand),#a8504b)}
 .prod{border-top-color:light-dark(var(--brand),#a8504b)!important}
@@ -277,11 +271,6 @@ html.newyear .snow{display:block}
  <span><span lang="mn">Улсын бүртгэл</span><span lang="en">State reg. no.</span> <b>4294416</b></span>
 </div></div>
 <div class="ny" role="note"><span lang="mn">🎄 Элит ББСБ байгууллагын хамт олноос танд <b>Шинэ оны баярын мэнд хүргэе!</b> 2027 онд аз жаргал, амжилт хүсье.</span><span lang="en">🎄 The Elite BBSB team wishes you a <b>Happy New Year!</b> Happiness and success in 2027.</span> <span class="nyoffer"></span></div>
-<div class="offer" id="offer" hidden role="note">
- <span lang="mn">🎁 <b>Цагаан сар хүртэл:</b> зээл олголтын шимтгэл <s>1%</s> <b>0%</b> (хүү хэвээр) · Найзаа санал болгоод, найз тань зээл авбал танд <b>50,000₮ бэлэг</b></span>
- <span lang="en">🎁 <b>Until Tsagaan Sar:</b> loan arrangement fee <s>1%</s> <b>0%</b> (interest unchanged) · Refer a friend and get a <b>₮50,000 gift</b> when they take a loan</span>
- <a href="#offer-terms"><span lang="mn">Нөхцөл</span><span lang="en">Terms</span></a>
-</div>
 <header>
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Элит ББСБ"><img class="mk mk-b" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABQBAMAAABmAw8QAAAAMFBMVEVDERBDERBDERBDERBDERBDERBDERBDERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACXfImyAAAAEHRSTlMB+85OLmuwjQAAAAAAAAAA802HkAAAA6dJREFUeNrFl89v22QYxz+2XzvLtq6exAEhhHpEFKinCmkalVoEh6ECNXAdUiVOnNi/wmFHpBzGESlo6j1SJ64zUqdxWecDqIGyxGika5vY5vD4Z+wk7gHxnpI33zx+/Hm//r6v4X8Y1t0LyW+8Uj9v1E+fmaPaeb12tsW5cwH5LbiIfAUe1P6g1d7QNdAGjavHQOw2lu8AeI3lPQC3KfeWCWix37D6LQCj17SZFYArfNisGeMZwKt9bdioegxgesbQbSTfAYjY5KCJXPUANljjRRMTtC4DDNUSrPUWV38LQKGniBbIHYBt3qfOlRW50RXDrNRSrsx80Aesp+YhEN3+dVH1ZYCQMPfaPLlgvCPwsRaBtK4A2kAtyddplNPVV6WGXnTbHHkA8CmrsEsNyikyZgRwyW+fmvsWwMu51UMAs2cGRBE1D/iU/FuAy2zAnckuwMN5ctURGzhoHt/VlNNmYFTHmFerKPUZGLdh7AL4c5rJMfppML2YDVIwnvbbp9ZjYFBFWaq+AWB5ZiBABeXdmXIHYImxLX8UlPdnyY0OwNvgJDdYRVns3bQA7REcWmoAoLeA6M1+ffXVdCHChEdoZy3WyAOAr4DQPd/K/btX34xgxAd+uXTTAzgygfhlbXXB2JOYEaOf2VMo9amcbhdzNen7fp1cdfP7ClOj/zRVUi9/Mrup7Q9yw47dGvl2tu6oTmqt0C1vgplceQCfZLgSlD7AqCo3AkDz8xCWzPgZYLJVkRe3uyBfnTNKC6tPbXfZhZKUZKuEUi/ltA3AJgWj7+UEinLZ7iQYZeqH99bXv5SLxM6UZz7zAe0EQD2RqWgwHD67/eQbD/jnpFw9yenK83Ag0I1y9ZaZU343uN5OximT0ZEJhDcFsUowepkbCbQ30ij6vDd2vNeCPLn1AsaPxfaBlgXXniRgntwSepJvX3sA0aOdTuaMJdSxvgyYfxaakSX5PhHlOTdxu6E0MHa7eTM7pVwthKhP7ErceDkZdVSU24Uj4e8Wv520+0A8yqqXc/Vq4fPYxpAtQQytAOKP/HyLi34sXSo4dzw7Q6ktOJnryyz7N3xAfz7zDFyQ24x4nGVDufp69Xj0Tpe1/WsAm13p/Yvs0T2sln8KTm+3k2yCGqT7/8xh/KXZgPUH6DPfJ4pZpADOHdCT537eGDsSTCJ3Fr7nBGKBB6Albpw71HGyP6OnATFvTLbS84Qup4YFY0VcuY9Sf19fLH/IvdcB8/l/++r4Lx2RAlPJYsK4AAAAAElFTkSuQmCC"><img class="mk mk-w" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABQBAMAAABmAw8QAAAAMFBMVEX///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxs2SiAAAAEHRSTlMB+85OLmuwjQAAAAAAAAAA802HkAAAA6dJREFUeNrFl89v22QYxz+2XzvLtq6exAEhhHpEFKinCmkalVoEh6ECNXAdUiVOnNi/wmFHpBzGESlo6j1SJ64zUqdxWecDqIGyxGika5vY5vD4Z+wk7gHxnpI33zx+/Hm//r6v4X8Y1t0LyW+8Uj9v1E+fmaPaeb12tsW5cwH5LbiIfAUe1P6g1d7QNdAGjavHQOw2lu8AeI3lPQC3KfeWCWix37D6LQCj17SZFYArfNisGeMZwKt9bdioegxgesbQbSTfAYjY5KCJXPUANljjRRMTtC4DDNUSrPUWV38LQKGniBbIHYBt3qfOlRW50RXDrNRSrsx80Aesp+YhEN3+dVH1ZYCQMPfaPLlgvCPwsRaBtK4A2kAtyddplNPVV6WGXnTbHHkA8CmrsEsNyikyZgRwyW+fmvsWwMu51UMAs2cGRBE1D/iU/FuAy2zAnckuwMN5ctURGzhoHt/VlNNmYFTHmFerKPUZGLdh7AL4c5rJMfppML2YDVIwnvbbp9ZjYFBFWaq+AWB5ZiBABeXdmXIHYImxLX8UlPdnyY0OwNvgJDdYRVns3bQA7REcWmoAoLeA6M1+ffXVdCHChEdoZy3WyAOAr4DQPd/K/btX34xgxAd+uXTTAzgygfhlbXXB2JOYEaOf2VMo9amcbhdzNen7fp1cdfP7ClOj/zRVUi9/Mrup7Q9yw47dGvl2tu6oTmqt0C1vgplceQCfZLgSlD7AqCo3AkDz8xCWzPgZYLJVkRe3uyBfnTNKC6tPbXfZhZKUZKuEUi/ltA3AJgWj7+UEinLZ7iQYZeqH99bXv5SLxM6UZz7zAe0EQD2RqWgwHD67/eQbD/jnpFw9yenK83Ag0I1y9ZaZU343uN5OximT0ZEJhDcFsUowepkbCbQ30ij6vDd2vNeCPLn1AsaPxfaBlgXXniRgntwSepJvX3sA0aOdTuaMJdSxvgyYfxaakSX5PhHlOTdxu6E0MHa7eTM7pVwthKhP7ErceDkZdVSU24Uj4e8Wv520+0A8yqqXc/Vq4fPYxpAtQQytAOKP/HyLi34sXSo4dzw7Q6ktOJnryyz7N3xAfz7zDFyQ24x4nGVDufp69Xj0Tpe1/WsAm13p/Yvs0T2sln8KTm+3k2yCGqT7/8xh/KXZgPUH6DPfJ4pZpADOHdCT537eGDsSTCJ3Fr7nBGKBB6Albpw71HGyP6OnATFvTLbS84Qup4YFY0VcuY9Sf19fLH/IvdcB8/l/++r4Lx2RAlPJYsK4AAAAAElFTkSuQmCC"><span><b>ЭЛИТ ББСБ</b><small>Ээлтэй санхүүжилт</small></span></a>
@@ -353,19 +342,6 @@ html.newyear .snow{display:block}
    <p lang="en">Each product shows the same terms in the same order.</p>
   </div>
   <div class="prods" id="prods"></div>
-  <div class="offerbox" id="offer-terms" hidden>
-   <h3><span lang="mn">🎁 Шинэ жил, Цагаан сарын урамшуулал</span><span lang="en">🎁 New Year and Tsagaan Sar offer</span></h3>
-   <ul lang="mn">
-    <li>Цагаан сар хүртэл байгуулсан зээлийн гэрээнд 1%-ийн шимтгэл авахгүй (лизингээс бусад). Хүүгийн хэмжээ өөрчлөгдөхгүй.</li>
-    <li>Найзаа санал болгоорой: таны санал болгосон хүн зээл авбал танд 50,000₮ бэлэг. Найз тань зээлийн хүсэлт гаргахдаа таны нэр, утсыг хэлнэ.</li>
-    <li>Зээл олгох эсэхийг ердийн журмаар шийдвэрлэнэ. Дэлгэрэнгүйг 7733-8929 дугаараас лавлана уу.</li>
-   </ul>
-   <ul lang="en">
-    <li>No 1% fee on loan contracts signed until Tsagaan Sar (leasing excluded). Interest rates do not change.</li>
-    <li>Refer a friend: when someone you refer takes a loan, you get a ₮50,000 gift. Your friend gives your name and phone when they apply.</li>
-    <li>Loans are approved through the usual checks. Call 7733-8929 for details.</li>
-   </ul>
-  </div>
   <p class="note" lang="mn">Зээлийн жилийн бодит хүү болон бүх нөхцөлийг гэрээ байгуулахаас өмнө бичгээр танилцуулна.</p>
   <p class="note" lang="en">The effective annual rate and all terms are given to you in writing before you sign a contract.</p>
   <div class="trust" id="trust">
@@ -599,11 +575,8 @@ const loans = [
 ];
 const rows = [['amount','Зээлийн дүн','Amount range'],['term','Хугацаа','Repayment term'],['rate','Хүү','Interest rate'],['fees','Шимтгэл','Fees'],['collateral','Барьцаа','Collateral']];
 const T = '<i class="tbd"></i>';
-/* New Year / Tsagaan Sar offer: shown until OFFER_END (YYYY-MM-DD), then hidden automatically */
-const OFFER_END = '2027-02-10';
-const offerOn = new Date() < new Date(OFFER_END + 'T00:00:00+08:00');
 const yr = s => { const m = String(s).match(/[\d.]+(?=%)/g); if (!m) return ''; const y = m.map(v => +(v * 12).toFixed(1) + '%'); return '<small class="yr"><span lang="mn">Жилийн ' + y.join(' – ') + '</span><span lang="en">' + y.join(' – ') + ' a year</span></small>'; };
-const cell = (l, k) => l[k] == null ? T : (k === 'fees' && offerOn && l[k] === 'Зээлийн дүнгийн 1%') ? '<s>1%</s> <b class="off">0%</b> <small class="offt"><span lang="mn">Цагаан сар хүртэл</span><span lang="en">until Tsagaan Sar</span></small>' : k === 'rate' ? esc(l[k]) + yr(l[k]) : esc(l[k]);
+const cell = (l, k) => l[k] == null ? T : k === 'rate' ? esc(l[k]) + yr(l[k]) : esc(l[k]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮';
@@ -615,7 +588,6 @@ $('prods').innerHTML = loans.map(l => `
   <div class="ask"><a href="#contact" data-pick="${l.k}"><span lang="mn">Энэ зээлийг хүсэх</span><span lang="en">Request this loan</span></a></div>
  </article>`).join('') + `
  <article class="prod"><div class="top"><h3><span lang="mn">Дугаар барьцаалсан зээл</span><span lang="en">Phone-number-secured loan</span></h3><p><span lang="mn">Дугаар барьцаалсан зээлийн нөхцөлийг 7733-8929 дугаараас лавлана уу.</span><span lang="en">For loans secured on a phone number, call 7733-8929 for terms.</span></p></div></article>`;
-if (offerOn) { $('offer').hidden = false; $('offer-terms').hidden = false; }
 $('flinks').innerHTML = loans.map(l => `<li><a href="#loans"><span lang="mn">${l.mn}</span><span lang="en">${l.en}</span></a></li>`).join('');
 
 const faqs = [
@@ -642,12 +614,11 @@ function calc(){
  $('oamt').textContent = fmt(P);
  $('oterm').textContent = n + (L === 'mn' ? ' сар' : (n === 1 ? ' month' : ' months'));
  const lo = pay(P, cur.rmin / 100, n), hi = pay(P, cur.rmax / 100, n);
- const feeNow = (typeof offerOn !== 'undefined' && offerOn && cur.fee) ? 0 : cur.fee;
  $('rpay').innerHTML = fmt(lo) + ' –<br>' + fmt(hi);
  $('rtot').innerHTML = fmt(lo * n) + ' –<br>' + fmt(hi * n);
  $('cinfo').innerHTML = (L === 'mn'
-  ? `Сарын хүү ${cur.rmin}% – ${cur.rmax}% (жилийн ${+(cur.rmin*12).toFixed(1)}% – ${+(cur.rmax*12).toFixed(1)}%). Шимтгэл: ${feeNow === 0 && cur.fee ? '<s>1%</s> 0% (Цагаан сар хүртэл)' : cur.fee ? cur.fee + '% (' + fmt(P * cur.fee / 100) + ')' : 'шимтгэлгүй'}.`
-  : `Monthly rate ${cur.rmin}% – ${cur.rmax}% (${+(cur.rmin*12).toFixed(1)}% – ${+(cur.rmax*12).toFixed(1)}% a year). Fee: ${feeNow === 0 && cur.fee ? '<s>1%</s> 0% (until Tsagaan Sar)' : cur.fee ? cur.fee + '% (' + fmt(P * cur.fee / 100) + ')' : 'none'}.`);
+  ? `Сарын хүү ${cur.rmin}% – ${cur.rmax}% (жилийн ${+(cur.rmin*12).toFixed(1)}% – ${+(cur.rmax*12).toFixed(1)}%). Шимтгэл: ${cur.fee ? cur.fee + '% (' + fmt(P * cur.fee / 100) + ')' : 'шимтгэлгүй'}.`
+  : `Monthly rate ${cur.rmin}% – ${cur.rmax}% (${+(cur.rmin*12).toFixed(1)}% – ${+(cur.rmax*12).toFixed(1)}% a year). Fee: ${cur.fee ? cur.fee + '% (' + fmt(P * cur.fee / 100) + ')' : 'none'}.`);
 }
 ['camt','cterm'].forEach(id => $(id).addEventListener('input', calc));
 drawTypes();
@@ -726,7 +697,6 @@ f.addEventListener('submit', async e => {
 });
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 </body>
 </html>
