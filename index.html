@@ -238,6 +238,15 @@ html.newyear .snow{display:block}
 .ltypes button[aria-checked=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .cinfo{margin:var(--s3) 0 0;font-size:var(--f-xs);color:var(--mute)}.cinfo s{opacity:.6}
 .result b{font-size:var(--f-m);line-height:1.35}
+
+/* ===== dark mode readability + phone bar fit ===== */
+.prod .rb b,.prod .ic,.prod .more summary,.elig2 summary,.steps li::before,.prod .ask a,.offerbox h3,.calc .big,.res b{color:light-dark(var(--brand),#f1d9d5)}
+.prod .ic{background:light-dark(var(--brand-soft),#3a1d1b)}
+.steps li{border-top-color:light-dark(var(--brand),#a8504b)}
+.prod{border-top-color:light-dark(var(--brand),#a8504b)!important}
+.bar .btn{padding:0 10px;font-size:16px;gap:8px;overflow:hidden}
+.bar .fb{color:var(--ink)}
+.bar .fb svg{color:#0866ff}
 </style>
 </head>
 <body>
@@ -532,7 +541,7 @@ html.newyear .snow{display:block}
 </div>
 <div class="bar">
  <a class="btn b-main tel" href="tel:+97677338929"><span lang="mn">Залгах 7733-8929</span><span lang="en">Call 7733-8929</span></a>
- <a class="btn b-quiet fb" href="https://m.me/61558760137246" target="_blank" rel="noopener"><span lang="mn">Messenger-ээр асуух</span><span lang="en">Ask on Messenger</span></a>
+ <a class="btn b-quiet fb" href="https://m.me/61558760137246" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg><span>Messenger</span></a>
 </div>
 
 <script>
