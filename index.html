@@ -201,6 +201,7 @@ footer .legal{border-top:1px solid #ffffff26;padding-block:var(--s4);display:fle
 /* mobile contact bar */
 .bar{position:fixed;inset:auto 0 0 0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
 @media(min-width:960px){.bar{display:none}}
+.pn{margin-top:14px;font-size:15px;color:#555}.pn summary{cursor:pointer;font-weight:600}.pn p{margin:8px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -411,6 +412,7 @@ footer .legal{border-top:1px solid #ffffff26;padding-block:var(--s4);display:fle
 
    <!-- Online request form: shown only when FORMSPREE_ID is set in the script below -->
    <form id="f" novalidate hidden>
+    <input type="hidden" name="_subject" value="Шинэ зээлийн хүсэлт (вэбсайт)">
     <h3><span lang="mn">Холбогдох хүсэлт үлдээх</span><span lang="en">Request a call back</span></h3>
     <label for="nm"><span lang="mn">Нэр</span><span lang="en">Name</span><input id="nm" name="name" autocomplete="name"></label>
     <label for="ph"><span lang="mn">Утасны дугаар</span><span lang="en">Phone number</span><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
@@ -419,6 +421,11 @@ footer .legal{border-top:1px solid #ffffff26;padding-block:var(--s4);display:fle
     <p class="err" id="err" aria-live="polite"></p>
     <button class="btn b-main" type="submit"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Send request</span></button>
    </form>
+   <details class="pn" id="pn">
+    <summary><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></summary>
+    <p lang="mn">Энэ маягтаар илгээсэн нэр, утас, сонирхож буй зээлийн мэдээллийг «Элит Оюу ББСБ» ХХК зөвхөн тантай холбогдож зээлийн талаар зөвлөхөд ашиглана. Мэдээлэл компанийн и-мэйлд хадгалагдах бөгөөд гуравдагч этгээдэд худалдахгүй, дамжуулахгүй. Мэдээллээ устгуулах бол 7733-8929 дугаарт залгах эсвэл eliteoyu@gmail.com хаягаар хүсэлт илгээнэ үү. Маягтыг Formspree үйлчилгээгээр дамжуулан хүлээн авдаг.</p>
+    <p lang="en">Elite Oyu NBFI LLC uses the name, phone and loan type you send here only to contact you about a loan. They are kept in the company's email and are never sold or passed to others. To have them deleted, call 7733-8929 or write to eliteoyu@gmail.com. The form is delivered through the Formspree service.</p>
+   </details>
    <div class="done" id="done" hidden role="status">
     <b><span lang="mn">Хүсэлт илгээгдлээ.</span><span lang="en">Request sent.</span></b>
     <span lang="mn">Зээлийн ажилтан тантай холбогдоно.</span><span lang="en">A loan officer will contact you.</span>
@@ -474,8 +481,8 @@ footer .legal{border-top:1px solid #ffffff26;padding-block:var(--s4);display:fle
    PRIVACY_URL  : link to the plain-language privacy notice (needed before turning the form on).
    Loans: fill amount, term, rate (with its period, e.g. "2.5% сард"), fees, collateral.
    null shows [шалгах]. Use "Хүсэлт гаргагчаас хамаарна" / "Depends on the applicant" if it varies. */
-const FORMSPREE_ID = "";
-const PRIVACY_URL = "";
+const FORMSPREE_ID = "moewpwbn";
+const PRIVACY_URL = "#pn";
 
 const loans = [
  {k:'biz', mn:'Бизнесийн зээл', en:'Business loan', dmn:'Бараа материал, эргэлтийн хөрөнгө, бизнесээ өргөжүүлэхэд.', den:'For stock, working capital and growing your business.',
@@ -555,8 +562,9 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-pick
 
 /* online form: only when a tested receiving form exists */
 const f = $('f'), err = $('err');
-if (FORMSPREE_ID) f.hidden = false;
+if (FORMSPREE_ID) f.hidden = false; else $('pn').hidden = true;
 if (PRIVACY_URL) $('privacy').href = PRIVACY_URL;
+$('privacy').addEventListener('click', () => { $('pn').open = true; });
 f.addEventListener('submit', async e => {
  e.preventDefault();
  const mnL = document.documentElement.lang === 'mn';
