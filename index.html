@@ -233,6 +233,11 @@ html.newyear .snow{display:block}
 .offer s,.prod s{opacity:.6}.off{color:#b3261e;font-size:1.1em}.offt{display:block;color:var(--mute);font-size:var(--f-xs)}
 .offerbox{margin-top:var(--s5);background:light-dark(#fff8e6,#2a2210);border:1px solid #e5c060;border-left:6px solid #e5a823;border-radius:var(--r-l);padding:var(--s4)}
 .offerbox ul{margin:var(--s2) 0 0;padding-left:1.2em}.offerbox li{margin:6px 0}
+.ltypes{display:flex;flex-wrap:wrap;gap:8px}
+.ltypes button{font:inherit;font-size:var(--f-s);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.ltypes button[aria-checked=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.cinfo{margin:var(--s3) 0 0;font-size:var(--f-xs);color:var(--mute)}.cinfo s{opacity:.6}
+.result b{font-size:var(--f-m);line-height:1.35}
 </style>
 </head>
 <body>
@@ -344,18 +349,22 @@ html.newyear .snow{display:block}
    <p style="margin-top:var(--s3);color:var(--mute)" lang="en">A tool to see a rough monthly payment.</p>
    <ul lang="mn">
     <li>Тэнцүү сарын төлбөрийн аргаар тооцно.</li>
-    <li>Таны оруулсан хүү бол таамаг, санал биш.</li>
-    <li>Шимтгэл, бусад зардлыг оруулаагүй.</li>
+    <li>Зээлийн төрлөө сонгоход тухайн зээлийн хүүгийн доод, дээд хэмжээгээр тооцно.</li>
+    <li>Таны хүүг зээлийн ажилтан таны нөхцөлөөр тогтооно.</li>
     <li>Эцсийн нөхцөл зээлийн гэрээгээр тогтоогдоно.</li>
    </ul>
    <ul lang="en">
     <li>Uses equal monthly payments.</li>
-    <li>The rate you enter is an assumption, not an offer.</li>
-    <li>Fees and other costs are not included.</li>
+    <li>Pick a loan type and it uses that loan's lowest and highest rate.</li>
+    <li>Your exact rate is set by a loan officer for your case.</li>
     <li>Final terms are set in the loan contract.</li>
    </ul>
   </div>
   <div class="calc">
+   <div class="field">
+    <div class="lab"><span lang="mn">Зээлийн төрөл</span><span lang="en">Loan type</span></div>
+    <div class="ltypes" id="ctype" role="radiogroup"></div>
+   </div>
    <div class="field">
     <label for="camt"><span><span lang="mn">Зээлийн дүн</span><span lang="en">Loan amount</span></span><output id="oamt" for="camt"></output></label>
     <input type="range" id="camt" min="1000000" max="350000000" step="1000000" value="10000000">
@@ -364,14 +373,11 @@ html.newyear .snow{display:block}
     <label for="cterm"><span><span lang="mn">Хугацаа</span><span lang="en">Term</span></span><output id="oterm" for="cterm"></output></label>
     <input type="range" id="cterm" min="1" max="60" step="1" value="12">
    </div>
-   <div class="field">
-    <label for="crate"><span lang="mn">Сарын хүү, % (таны таамаг)</span><span lang="en">Monthly rate, % (your assumption)</span></label>
-    <input id="crate" type="number" inputmode="decimal" min="0" max="10" step="0.1">
-   </div>
    <div class="result" aria-live="polite">
     <div><small lang="mn">Сарын төлбөр</small><small lang="en">Monthly payment</small><b id="rpay">—</b></div>
-    <div><small lang="mn">Нийт төлөх (шимтгэлгүй)</small><small lang="en">Total repaid (before fees)</small><b id="rtot">—</b></div>
+    <div><small lang="mn">Нийт төлөх</small><small lang="en">Total repaid</small><b id="rtot">—</b></div>
    </div>
+   <p class="cinfo" id="cinfo"></p>
   </div>
  </div>
 </section>
@@ -541,17 +547,17 @@ const FORMSPREE_ID = "moewpwbn";
 const PRIVACY_URL = "#pn";
 
 const loans = [
- {k:'biz', mn:'Бизнесийн зээл', en:'Business loan', dmn:'Бараа материал, эргэлтийн хөрөнгө, бизнесээ өргөжүүлэхэд.', den:'For stock, working capital and growing your business.',
+ {k:'biz', amax:350e6, tmax:60, rmin:2.5, rmax:3.8, fee:1, mn:'Бизнесийн зээл', en:'Business loan', dmn:'Бараа материал, эргэлтийн хөрөнгө, бизнесээ өргөжүүлэхэд.', den:'For stock, working capital and growing your business.',
   amount:'1 – 350 сая ₮', term:'1 – 60 сар', rate:'Сарын 2.5% – 3.8%', fees:'Зээлийн дүнгийн 1%', collateral:'Үл хөдлөх хөрөнгө, автомашин, тоног төхөөрөмж'},
- {k:'prop', mn:'Үл хөдлөх хөрөнгө барьцаалсан зээл', en:'Property-secured loan', dmn:'Орон сууц, хашаа байшин, газар, оффисоо барьцаалан том дүнгийн санхүүжилт авах.', den:'A larger loan secured on your flat, house, land or office.',
+ {k:'prop', amax:350e6, tmax:60, rmin:2.5, rmax:3.8, fee:1, mn:'Үл хөдлөх хөрөнгө барьцаалсан зээл', en:'Property-secured loan', dmn:'Орон сууц, хашаа байшин, газар, оффисоо барьцаалан том дүнгийн санхүүжилт авах.', den:'A larger loan secured on your flat, house, land or office.',
   amount:'1 – 350 сая ₮', term:'1 – 60 сар', rate:'Сарын 2.5% – 3.8%', fees:'Зээлийн дүнгийн 1%', collateral:'Орон сууц, хашаа байшин, газар, оффис'},
- {k:'cons', mn:'Хэрэглээний зээл', en:'Consumer loan', dmn:'Гэр бүлийн хэрэгцээ, сургалтын төлбөр, баярын зардалд.', den:'For family needs, school fees and holiday costs.',
+ {k:'cons', amax:50e6, tmax:60, rmin:1.5, rmax:3.8, fee:1, mn:'Хэрэглээний зээл', en:'Consumer loan', dmn:'Гэр бүлийн хэрэгцээ, сургалтын төлбөр, баярын зардалд.', den:'For family needs, school fees and holiday costs.',
   amount:'1 – 50 сая ₮', term:'1 – 60 сар', rate:'Сарын 1.5% – 3.8%', fees:'Зээлийн дүнгийн 1%', collateral:'Хөдлөх эсвэл үл хөдлөх хөрөнгө'},
- {k:'quick', mn:'Шуурхай зээл (барьцаагүй)', en:'Quick loan (no collateral)', dmn:'Бага дүнтэй, яаралтай хэрэгцээнд, барьцаагүй, орлогод тулгуурлан.', den:'A small, fast loan with no collateral, based on your income.',
+ {k:'quick', amax:50e6, tmax:36, rmin:4.0, rmax:4.5, fee:1, mn:'Шуурхай зээл (барьцаагүй)', en:'Quick loan (no collateral)', dmn:'Бага дүнтэй, яаралтай хэрэгцээнд, барьцаагүй, орлогод тулгуурлан.', den:'A small, fast loan with no collateral, based on your income.',
   amount:'Бага дүнтэй', term:'36 сар хүртэл', rate:'Сарын 4.0% – 4.5%', fees:'Зээлийн дүнгийн 1%', collateral:'Барьцаагүй'},
- {k:'car', mn:'Автомашины зээл', en:'Car loan', dmn:'Шинэ болон хуучин автомашин худалдан авахад. Урьдчилгаа 40%.', den:'To buy a new or used car. 40% down payment.',
+ {k:'car', amax:100e6, tmax:60, rmin:2.5, rmax:3.2, fee:1, mn:'Автомашины зээл', en:'Car loan', dmn:'Шинэ болон хуучин автомашин худалдан авахад. Урьдчилгаа 40%.', den:'To buy a new or used car. 40% down payment.',
   amount:'100 сая ₮ хүртэл', term:'60 сар хүртэл', rate:'Сарын 2.5% – 3.2%', fees:'Зээлийн дүнгийн 1%', collateral:'Худалдан авч буй автомашин'},
- {k:'lease', mn:'Лизинг', en:'Leasing', dmn:'Хамтран ажилладаг Говь ХК, Гоёл ХХК-ийн бараа бүтээгдэхүүнийг хуваан төлөх.', den:'Pay in instalments for goods from partner shops Gobi and Goyol.',
+ {k:'lease', amax:6.5e6, tmax:12, rmin:0, rmax:4.5, fee:0, mn:'Лизинг', en:'Leasing', dmn:'Хамтран ажилладаг Говь ХК, Гоёл ХХК-ийн бараа бүтээгдэхүүнийг хуваан төлөх.', den:'Pay in instalments for goods from partner shops Gobi and Goyol.',
   amount:'1 – 6.5 сая ₮', term:'1 – 12 сар', rate:'Сарын 0% – 4.5%', fees:'Шимтгэлгүй', collateral:'Худалдан авч буй бараа'}
 ];
 const rows = [['amount','Зээлийн дүн','Amount range'],['term','Хугацаа','Repayment term'],['rate','Хүү','Interest rate'],['fees','Шимтгэл','Fees'],['collateral','Барьцаа','Collateral']];
@@ -585,16 +591,28 @@ const faqs = [
 $('faqs').innerHTML = faqs.map(f => `<details><summary><span lang="mn">${f[0]}</span><span lang="en">${f[1]}</span></summary><p><span lang="mn">${f[2]}</span><span lang="en">${f[3]}</span></p></details>`).join('');
 
 /* calculator */
+let cur = loans[0];
+function drawTypes(){
+ $('ctype').innerHTML = loans.map(l => `<button type="button" role="radio" aria-checked="${l === cur}" data-k="${l.k}"><span lang="mn">${(l.k === 'prop' ? 'Үл хөдлөх барьцаат' : l.mn.replace(/ \(.*\)/,''))}</span><span lang="en">${(l.k === 'prop' ? 'Property-secured' : l.en.replace(/ \(.*\)/,''))}</span></button>`).join('');
+}
+$('ctype').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = loans.find(l => l.k === b.dataset.k);
+ const a = $('camt'), t = $('cterm'); a.max = cur.amax; a.step = cur.amax <= 10e6 ? 100000 : 1000000; if (+a.value > cur.amax) a.value = Math.min(10e6, cur.amax);
+ t.max = cur.tmax; if (+t.value > cur.tmax) t.value = cur.tmax; drawTypes(); calc(); });
+const pay = (P, r, n) => r === 0 ? P / n : P * r / (1 - (1 + r) ** -n);
 function calc(){
- const L = document.documentElement.lang;
- const P = +$('camt').value, n = +$('cterm').value, raw = $('crate').value, r = parseFloat(raw) / 100;
+ const L = document.documentElement.lang, P = +$('camt').value, n = +$('cterm').value;
  $('oamt').textContent = fmt(P);
  $('oterm').textContent = n + (L === 'mn' ? ' сар' : (n === 1 ? ' month' : ' months'));
- if (raw === '' || !(r >= 0)) { $('rpay').textContent = '—'; $('rtot').textContent = '—'; return; }
- const m = r === 0 ? P / n : P * r / (1 - (1 + r) ** -n);
- $('rpay').textContent = fmt(m); $('rtot').textContent = fmt(m * n);
+ const lo = pay(P, cur.rmin / 100, n), hi = pay(P, cur.rmax / 100, n);
+ const feeNow = (typeof offerOn !== 'undefined' && offerOn && cur.fee) ? 0 : cur.fee;
+ $('rpay').innerHTML = fmt(lo) + ' –<br>' + fmt(hi);
+ $('rtot').innerHTML = fmt(lo * n) + ' –<br>' + fmt(hi * n);
+ $('cinfo').innerHTML = (L === 'mn'
+  ? `Сарын хүү ${cur.rmin}% – ${cur.rmax}%. Шимтгэл: ${feeNow === 0 && cur.fee ? '<s>1%</s> 0% (Цагаан сар хүртэл)' : cur.fee ? cur.fee + '% (' + fmt(P * cur.fee / 100) + ')' : 'шимтгэлгүй'}.`
+  : `Monthly rate ${cur.rmin}% – ${cur.rmax}%. Fee: ${feeNow === 0 && cur.fee ? '<s>1%</s> 0% (until Tsagaan Sar)' : cur.fee ? cur.fee + '% (' + fmt(P * cur.fee / 100) + ')' : 'none'}.`);
 }
-['camt','cterm','crate'].forEach(id => $(id).addEventListener('input', calc));
+['camt','cterm'].forEach(id => $(id).addEventListener('input', calc));
+drawTypes();
 
 /* language */
 const sel = $('lt');
@@ -602,7 +620,6 @@ function setLang(L){
  document.documentElement.lang = L;
  $('lang').textContent = L === 'mn' ? 'EN' : 'МН';
  document.title = L === 'mn' ? 'Элит Оюу ББСБ' : 'Elite Oyu NBFI';
- $('crate').placeholder = L === 'mn' ? 'Таны таамаг' : 'Your assumption';
  const v = sel.value;
  sel.innerHTML = `<option value="">${L === 'mn' ? 'Сонгоно уу' : 'Choose'}</option>` + loans.map(l => `<option value="${l.k}">${l[L]}</option>`).join('');
  sel.value = v;
