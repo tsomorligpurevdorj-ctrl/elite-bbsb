@@ -398,6 +398,11 @@ input,select,textarea{font-size:max(16px,1em)}
 }
 @media(prefers-reduced-motion:reduce){.hpic i,.okm circle,.okm path,.phl.ok::after{animation:none!important}.hpic i{opacity:0}.btn:active{transform:none}.bar{transition:none}}
 
+/* v10: optional note before we call */
+.msgl{display:grid;gap:6px}
+.msgl .opt{font-weight:400;color:var(--mute);font-size:14px}
+.msgl textarea{min-height:96px;resize:vertical;line-height:1.45}
+.msgh{font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -540,15 +545,16 @@ input,select,textarea{font-size:max(16px,1em)}
     <label for="nm"><span lang="mn">Нэр</span><span lang="en">Name</span><input id="nm" name="name" autocomplete="name"></label>
     <label for="ph" class="phl"><span lang="mn">Утасны дугаар</span><span lang="en">Phone number</span><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="phh"><span class="phh" id="phh" aria-live="polite"></span></label>
     <div class="ltf"><span class="ltl" id="ltl"><span lang="mn">Сонирхож буй зээл</span><span lang="en">Loan of interest</span></span><div class="ltc" id="ltc" role="radiogroup" aria-labelledby="ltl"></div><select id="lt" name="loan_type" tabindex="-1" aria-hidden="true"></select></div>
-    <label class="chk" for="ok"><input type="checkbox" id="ok" name="consent"><span><span lang="mn">Миний нэр, утасны дугаарыг зөвхөн надтай холбогдоход ашиглахыг зөвшөөрч байна.</span><span lang="en">I agree that my name and phone are used only to contact me.</span> <a href="#" id="privacy"><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></a></span></label>
+    <label for="msg" class="msgl"><span><span lang="mn">Залгахаас өмнө бидэнд хэлэх зүйл</span><span lang="en">Anything to tell us before we call</span> <span class="opt"><span lang="mn">(заавал биш)</span><span lang="en">(optional)</span></span></span><textarea id="msg" name="message" rows="3" maxlength="500"></textarea><span class="msgh"><span lang="mn">Регистрийн дугаар, нууц код зэрэг мэдээлэл бүү бичээрэй.</span><span lang="en">Please don't write your ID number or any codes.</span></span></label>
+    <label class="chk" for="ok"><input type="checkbox" id="ok" name="consent"><span><span lang="mn">Миний илгээсэн мэдээллийг зөвхөн надтай холбогдоход ашиглахыг зөвшөөрч байна.</span><span lang="en">I agree that what I send is used only to contact me.</span> <a href="#" id="privacy"><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></a></span></label>
     <p class="err" id="err" aria-live="polite"></p>
     <button class="btn b-main" type="submit"><span class="sl"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Send request</span></span><span class="sg"><i></i><span lang="mn">Илгээж байна…</span><span lang="en">Sending…</span></span></button>
     <p class="assure"><span lang="mn">Үнэгүй, ямар нэг үүрэг хүлээлгэхгүй. Таны дугаарыг зөвхөн энэ хүсэлтээр холбогдоход ашиглана.</span><span lang="en">Free, with no commitment. We use your number only to contact you about this request.</span></p>
    </form>
    <details class="pn" id="pn">
     <summary><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></summary>
-    <p lang="mn">Энэ маягтаар илгээсэн нэр, утас, сонирхож буй зээлийн мэдээллийг «Элит Оюу ББСБ» ХХК зөвхөн тантай холбогдож зээлийн талаар зөвлөхөд ашиглана. Мэдээлэл компанийн и-мэйлд хадгалагдах бөгөөд гуравдагч этгээдэд худалдахгүй, дамжуулахгүй. Мэдээллээ устгуулах бол 7733-8929 дугаарт залгах эсвэл info@elitebbsb.mn хаягаар хүсэлт илгээнэ үү. Маягтыг Formspree үйлчилгээгээр дамжуулан хүлээн авдаг.</p>
-    <p lang="en">Elite Oyu NBFI LLC uses the name, phone and loan type you send here only to contact you about a loan. They are kept in the company's email and are never sold or passed to others. To have them deleted, call 7733-8929 or write to info@elitebbsb.mn. The form is delivered through the Formspree service.</p>
+    <p lang="mn">Энэ маягтаар илгээсэн нэр, утас, сонирхож буй зээл болон таны бичсэн тайлбарыг «Элит Оюу ББСБ» ХХК зөвхөн тантай холбогдож зээлийн талаар зөвлөхөд ашиглана. Мэдээлэл компанийн и-мэйлд хадгалагдах бөгөөд гуравдагч этгээдэд худалдахгүй, дамжуулахгүй. Мэдээллээ устгуулах бол 7733-8929 дугаарт залгах эсвэл info@elitebbsb.mn хаягаар хүсэлт илгээнэ үү. Маягтыг Formspree үйлчилгээгээр дамжуулан хүлээн авдаг.</p>
+    <p lang="en">Elite Oyu NBFI LLC uses the name, phone, loan type and any note you send here only to contact you about a loan. They are kept in the company's email and are never sold or passed to others. To have them deleted, call 7733-8929 or write to info@elitebbsb.mn. The form is delivered through the Formspree service.</p>
    </details>
    <div class="done" id="done" hidden role="status">
     <svg class="okm" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#e5a823" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#e5a823" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -806,6 +812,7 @@ function setLang(L){
  const v = sel.value;
  sel.innerHTML = `<option value="">${L === 'mn' ? 'Сонгоно уу' : 'Choose'}</option>` + loans.map(l => `<option value="${l.k}">${l[L]}</option>`).join('');
  sel.value = v;
+ $('msg').placeholder = L === 'mn' ? 'Жишээ нь: хэдэн төгрөг, хэдэн сараар авах, хэдэн цагт залгахад тохиромжтой вэ' : 'For example: how much, for how long, and a good time to call you';
  $('ltc').innerHTML = loans.map(l => `<button type="button" role="radio" data-k="${l.k}">${l.k === 'prop' ? (L === 'mn' ? 'Үл хөдлөх барьцаат' : 'Property-secured') : l[L].replace(/ \(.*\)/, '')}</button>`).join('');
  syncLt();
  calc();
