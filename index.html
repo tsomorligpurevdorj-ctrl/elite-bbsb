@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
 <!--/seo-->
 
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#431110">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -418,6 +418,18 @@ input,select,textarea{font-size:max(16px,1em)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prod .ask a.b-main{color:#f1d9d5;border-color:#a8504b}}
 :root[data-theme=dark] .prod .ask a.b-main{color:#f1d9d5;border-color:#a8504b}
 .ny{font-size:14px;padding:8px 16px;line-height:1.45}
+
+/* v16a (24 Dec): white page, bright burgundy accents, always light */
+:root{color-scheme:light;--brand:#6d1a24;--brand-2:#58141c}
+.hero{background:linear-gradient(180deg,#fbf5f2,#ffffff 85%);color:var(--ink)}
+.hero h1{color:var(--brand)}.hero p{color:#5e5350}.hero .eyebrow{color:#9a4a44}
+.hero .b-main{background:var(--brand);color:#fff}.hero .b-main:hover{background:var(--brand-2)}
+.hero .b-ghost{color:var(--brand);border-color:#6d1a2466}.hero .b-ghost:hover{background:#6d1a240d}
+.hero .snow{opacity:0}
+.khee{background-color:#fff}
+.band.figband{background:#fbf5f2;color:var(--ink);border-top:1px solid #efe3df}
+.figband .fig{border-left-color:#e6d6d2}.figband .fig b,.figband .fig b span{color:var(--brand)}.figband .fig span{color:#6b605d}
+.ny{background:linear-gradient(90deg,#4f121a,#6d1a24 50%,#4f121a)}
 </style>
 </head>
 <body>
