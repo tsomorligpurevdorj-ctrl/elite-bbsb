@@ -405,11 +405,24 @@ input,select,textarea{font-size:max(16px,1em)}
 .msgh{font-size:13px;color:var(--mute)}
 /* v11: key-figure labels */
 .fig>span{display:block;line-height:1.35;margin-top:2px}
+/* v15: calmer, more professional look (24 Dec) */
+.btn{border-radius:999px}
+.hero .eyebrow{display:block;font-size:var(--f-xs);letter-spacing:.08em;text-transform:uppercase;color:#f3c969;font-weight:600;margin-bottom:10px}
+.hero h1{letter-spacing:-.01em}
+.hero p{font-size:17px;line-height:1.6;max-width:34em}
+.hero .b-ghost{background:transparent;color:#fff;border-color:#ffffff80}
+.hero .b-ghost:hover{background:#ffffff14}
+@media(max-width:600px){.hero .acts{display:grid;grid-template-columns:1fr;gap:10px}.hero .acts .btn{width:100%}}
+.prod .ask a.b-main{background:transparent;color:var(--brand);border:1.5px solid var(--brand);min-height:44px}
+.prod .ask a.b-main:hover{background:var(--brand);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prod .ask a.b-main{color:#f1d9d5;border-color:#a8504b}}
+:root[data-theme=dark] .prod .ask a.b-main{color:#f1d9d5;border-color:#a8504b}
+.ny{font-size:14px;padding:8px 16px;line-height:1.45}
 </style>
 </head>
 <body>
 
-<div class="ny" role="note"><span lang="mn">🎄 Элит ББСБ байгууллагын хамт олноос танд <b>Шинэ оны баярын мэнд хүргэе!</b> 2027 онд аз жаргал, амжилт хүсье.</span><span lang="en">🎄 The Elite BBSB team wishes you a <b>Happy New Year!</b> Happiness and success in 2027.</span> <span class="nyoffer"></span></div>
+<div class="ny" role="note"><span lang="mn">🎄 Элит ББСБ байгууллагын хамт олноос танд <b>Шинэ оны баярын мэнд хүргэе!</b></span><span lang="en">🎄 The Elite BBSB team wishes you a <b>Happy New Year!</b></span> <span class="nyoffer"></span></div>
 <header>
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Элит ББСБ"><img class="mk mk-b" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABQBAMAAABmAw8QAAAAMFBMVEVDERBDERBDERBDERBDERBDERBDERBDERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACXfImyAAAAEHRSTlMB+85OLmuwjQAAAAAAAAAA802HkAAAA6dJREFUeNrFl89v22QYxz+2XzvLtq6exAEhhHpEFKinCmkalVoEh6ECNXAdUiVOnNi/wmFHpBzGESlo6j1SJ64zUqdxWecDqIGyxGika5vY5vD4Z+wk7gHxnpI33zx+/Hm//r6v4X8Y1t0LyW+8Uj9v1E+fmaPaeb12tsW5cwH5LbiIfAUe1P6g1d7QNdAGjavHQOw2lu8AeI3lPQC3KfeWCWix37D6LQCj17SZFYArfNisGeMZwKt9bdioegxgesbQbSTfAYjY5KCJXPUANljjRRMTtC4DDNUSrPUWV38LQKGniBbIHYBt3qfOlRW50RXDrNRSrsx80Aesp+YhEN3+dVH1ZYCQMPfaPLlgvCPwsRaBtK4A2kAtyddplNPVV6WGXnTbHHkA8CmrsEsNyikyZgRwyW+fmvsWwMu51UMAs2cGRBE1D/iU/FuAy2zAnckuwMN5ctURGzhoHt/VlNNmYFTHmFerKPUZGLdh7AL4c5rJMfppML2YDVIwnvbbp9ZjYFBFWaq+AWB5ZiBABeXdmXIHYImxLX8UlPdnyY0OwNvgJDdYRVns3bQA7REcWmoAoLeA6M1+ffXVdCHChEdoZy3WyAOAr4DQPd/K/btX34xgxAd+uXTTAzgygfhlbXXB2JOYEaOf2VMo9amcbhdzNen7fp1cdfP7ClOj/zRVUi9/Mrup7Q9yw47dGvl2tu6oTmqt0C1vgplceQCfZLgSlD7AqCo3AkDz8xCWzPgZYLJVkRe3uyBfnTNKC6tPbXfZhZKUZKuEUi/ltA3AJgWj7+UEinLZ7iQYZeqH99bXv5SLxM6UZz7zAe0EQD2RqWgwHD67/eQbD/jnpFw9yenK83Ag0I1y9ZaZU343uN5OximT0ZEJhDcFsUowepkbCbQ30ij6vDd2vNeCPLn1AsaPxfaBlgXXniRgntwSepJvX3sA0aOdTuaMJdSxvgyYfxaakSX5PhHlOTdxu6E0MHa7eTM7pVwthKhP7ErceDkZdVSU24Uj4e8Wv520+0A8yqqXc/Vq4fPYxpAtQQytAOKP/HyLi34sXSo4dzw7Q6ktOJnryyz7N3xAfz7zDFyQ24x4nGVDufp69Xj0Tpe1/WsAm13p/Yvs0T2sln8KTm+3k2yCGqT7/8xh/KXZgPUH6DPfJ4pZpADOHdCT537eGDsSTCJ3Fr7nBGKBB6Albpw71HGyP6OnATFvTLbS84Qup4YFY0VcuY9Sf19fLH/IvdcB8/l/++r4Lx2RAlPJYsK4AAAAAElFTkSuQmCC"><img class="mk mk-w" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABQBAMAAABmAw8QAAAAMFBMVEX///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxs2SiAAAAEHRSTlMB+85OLmuwjQAAAAAAAAAA802HkAAAA6dJREFUeNrFl89v22QYxz+2XzvLtq6exAEhhHpEFKinCmkalVoEh6ECNXAdUiVOnNi/wmFHpBzGESlo6j1SJ64zUqdxWecDqIGyxGika5vY5vD4Z+wk7gHxnpI33zx+/Hm//r6v4X8Y1t0LyW+8Uj9v1E+fmaPaeb12tsW5cwH5LbiIfAUe1P6g1d7QNdAGjavHQOw2lu8AeI3lPQC3KfeWCWix37D6LQCj17SZFYArfNisGeMZwKt9bdioegxgesbQbSTfAYjY5KCJXPUANljjRRMTtC4DDNUSrPUWV38LQKGniBbIHYBt3qfOlRW50RXDrNRSrsx80Aesp+YhEN3+dVH1ZYCQMPfaPLlgvCPwsRaBtK4A2kAtyddplNPVV6WGXnTbHHkA8CmrsEsNyikyZgRwyW+fmvsWwMu51UMAs2cGRBE1D/iU/FuAy2zAnckuwMN5ctURGzhoHt/VlNNmYFTHmFerKPUZGLdh7AL4c5rJMfppML2YDVIwnvbbp9ZjYFBFWaq+AWB5ZiBABeXdmXIHYImxLX8UlPdnyY0OwNvgJDdYRVns3bQA7REcWmoAoLeA6M1+ffXVdCHChEdoZy3WyAOAr4DQPd/K/btX34xgxAd+uXTTAzgygfhlbXXB2JOYEaOf2VMo9amcbhdzNen7fp1cdfP7ClOj/zRVUi9/Mrup7Q9yw47dGvl2tu6oTmqt0C1vgplceQCfZLgSlD7AqCo3AkDz8xCWzPgZYLJVkRe3uyBfnTNKC6tPbXfZhZKUZKuEUi/ltA3AJgWj7+UEinLZ7iQYZeqH99bXv5SLxM6UZz7zAe0EQD2RqWgwHD67/eQbD/jnpFw9yenK83Ag0I1y9ZaZU343uN5OximT0ZEJhDcFsUowepkbCbQ30ij6vDd2vNeCPLn1AsaPxfaBlgXXniRgntwSepJvX3sA0aOdTuaMJdSxvgyYfxaakSX5PhHlOTdxu6E0MHa7eTM7pVwthKhP7ErceDkZdVSU24Uj4e8Wv520+0A8yqqXc/Vq4fPYxpAtQQytAOKP/HyLi34sXSo4dzw7Q6ktOJnryyz7N3xAfz7zDFyQ24x4nGVDufp69Xj0Tpe1/WsAm13p/Yvs0T2sln8KTm+3k2yCGqT7/8xh/KXZgPUH6DPfJ4pZpADOHdCT537eGDsSTCJ3Fr7nBGKBB6Albpw71HGyP6OnATFvTLbS84Qup4YFY0VcuY9Sf19fLH/IvdcB8/l/++r4Lx2RAlPJYsK4AAAAAElFTkSuQmCC"><span><b>ЭЛИТ ББСБ</b><small>Ээлтэй санхүүжилт</small></span></a>
@@ -431,7 +444,7 @@ input,select,textarea{font-size:max(16px,1em)}
   <a href="#process"><span lang="mn">Зээл авах журам</span><span lang="en">How to apply</span></a>
   <a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a>
   <a href="#eligibility"><span lang="mn">Шаардлага, бичиг баримт</span><span lang="en">Who qualifies</span></a>
-  <a href="#company"><span lang="mn">Байгууллага, тусгай зөвшөөрөл</span><span lang="en">Company and licence</span></a>
+  <a href="#company"><span lang="mn">Бидний тухай</span><span lang="en">About us</span></a>
  </nav>
 </header>
 
@@ -439,13 +452,13 @@ input,select,textarea{font-size:max(16px,1em)}
 <section class="hero"><canvas class="snow" id="snow" aria-hidden="true"></canvas>
  <div class="wrap">
   <div>
-   <h1><span lang="mn">Дархан дахь зээлийн үйлчилгээ</span><span lang="en">Lending services in Darkhan</span></h1>
-   <p lang="mn">Дархан-Уулын иргэн, аж ахуйн нэгж, жижиг бизнест зориулсан зээл.</p>
-   <p lang="en">Loans for people, companies and small businesses in Darkhan-Uul.</p>
+   <span class="eyebrow"><span lang="mn">Элит ББСБ · Дархан</span><span lang="en">Elite NBFI · Darkhan</span></span>
+   <h1><span lang="mn">Ээлтэй санхүүжилт</span><span lang="en">Friendly financing</span></h1>
+   <p lang="mn">Дархан-Уулын иргэн, аж ахуйн нэгжид зориулсан бизнесийн, барьцаат, хэрэглээний, автомашины зээл болон лизинг.</p>
+   <p lang="en">Business, secured, consumer and car loans and leasing for people and companies in Darkhan-Uul.</p>
    <div class="acts">
     <a class="btn b-main" href="#contact"><span lang="mn">Зээлийн хүсэлт илгээх</span><span lang="en">Apply for a loan</span></a>
-    <a class="link" href="#loans"><span lang="mn">Зээлийн төрлүүд</span><span lang="en">Loan types</span></a>
-    <a class="link" href="#calc"><span lang="mn">Сарын төлбөрөө тооцоолох</span><span lang="en">Calculate my payment</span></a>
+    <a class="btn b-ghost" href="#loans"><span lang="mn">Зээлийн төрлүүд</span><span lang="en">Loan types</span></a>
    </div>
   </div>
   <div class="hpic"><i></i><i></i><i></i><i></i><i></i><img class="xmas" alt="Элит ББСБ, шинэ оны мэнд" width="420" height="420" src="data:image/webp;base64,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"></div>
@@ -481,20 +494,8 @@ input,select,textarea{font-size:max(16px,1em)}
  <div class="wrap calcw">
   <div>
    <h2><span lang="mn">Төлбөрийн тооцоолуур</span><span lang="en">Payment calculator</span></h2>
-   <p style="margin-top:var(--s3);color:var(--mute)" lang="mn">Сарын төлбөрийн ойролцоо дүнг харах туслах хэрэгсэл.</p>
-   <p style="margin-top:var(--s3);color:var(--mute)" lang="en">A tool to see a rough monthly payment.</p>
-   <ul lang="mn">
-    <li>Тэнцүү сарын төлбөрийн аргаар тооцно.</li>
-    <li>Зээлийн төрлөө сонгоход тухайн зээлийн хүүгийн доод, дээд хэмжээгээр тооцно.</li>
-    <li>Таны хүүг зээлийн ажилтан таны нөхцөлөөр тогтооно.</li>
-    <li>Эцсийн нөхцөл зээлийн гэрээгээр тогтоогдоно.</li>
-   </ul>
-   <ul lang="en">
-    <li>Uses equal monthly payments.</li>
-    <li>Pick a loan type and it uses that loan's lowest and highest rate.</li>
-    <li>Your exact rate is set by a loan officer for your case.</li>
-    <li>Final terms are set in the loan contract.</li>
-   </ul>
+   <p style="margin-top:var(--s3);color:var(--mute)" lang="mn">Сарын төлбөрийн ойролцоо дүн. Таны хүүг зээлийн ажилтан тогтоож, эцсийн нөхцөл гэрээгээр батлагдана.</p>
+   <p style="margin-top:var(--s3);color:var(--mute)" lang="en">A rough monthly payment. A loan officer sets your rate, and the contract sets the final terms.</p>
   </div>
   <div class="calc">
    <div class="field">
@@ -618,7 +619,7 @@ input,select,textarea{font-size:max(16px,1em)}
 <section class="band alt slim" id="company">
  <div class="wrap">
   <details class="codet" id="codet">
-   <summary><span lang="mn">Байгууллага ба тусгай зөвшөөрөл</span><span lang="en">Company and licence</span></summary>
+   <summary><span lang="mn">Бидний тухай</span><span lang="en">About us</span></summary>
    <div class="co">
   <div>
    <p style="margin-top:var(--s3)" lang="mn">Элит Оюу ББСБ ХХК нь Дархан хотод төвтэй, Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй, зөвхөн зээлийн үйл ажиллагаа эрхэлдэг банк бус санхүүгийн байгууллага юм. 2025 оны 4 дүгээр сарын 7-ноос үйл ажиллагаа явуулж байна. Хувь нийлүүлсэн хөрөнгө 450 сая төгрөг. 2025 оны санхүүгийн тайланд Бэйкер Тилли Далайван Аудит ХХК хараат бус аудит хийсэн.</p>
@@ -660,7 +661,7 @@ input,select,textarea{font-size:max(16px,1em)}
    <div><h4 lang="mn">Мэдээлэл</h4><h4 lang="en">Information</h4><ul>
     <li><a href="#process"><span lang="mn">Зээл авах журам</span><span lang="en">How to apply</span></a></li>
     <li><a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a></li>
-    <li><a href="#company"><span lang="mn">Тусгай зөвшөөрөл</span><span lang="en">Licence</span></a></li>
+    <li><a href="#company"><span lang="mn">Бидний тухай</span><span lang="en">About us</span></a></li>
     <li><a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a></li>
    </ul></div>
    <div><h4 lang="mn">Холбоо барих</h4><h4 lang="en">Contact</h4><ul>
