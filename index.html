@@ -503,6 +503,22 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
 
 /* v16f: two-line key figure */
 .figband .fig b{font-size:13px;line-height:1.35}
+
+/* v16h (24 Dec): dark burgundy hero with gold logo, shorter page */
+.hero{background:#431110;color:#fff}
+.hero h1{color:#fff}.hero p{color:#ead9d6}.hero .eyebrow{color:#f3c969}
+.hero .b-main{background:#fff;color:var(--brand)}.hero .b-main:hover{background:#f4ebe9}
+.hero .b-ghost{background:transparent;color:#fff;border-color:#ffffff80}.hero .b-ghost:hover{background:#ffffff14}
+.khee{background-color:#431110}
+.hlic{margin-top:var(--s4);font-size:var(--f-xs);line-height:1.5;color:#d9bdb8}
+.hlogo{display:grid;place-items:center;position:relative}
+.hlogo::before{content:"";position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,201,105,.2) 0,rgba(243,201,105,0) 60%);pointer-events:none}
+.hlogo svg{position:relative;display:block;width:min(100%,300px);height:auto;filter:drop-shadow(0 12px 28px rgba(0,0,0,.35))}
+@media(max-width:959px){.hlogo{order:-1}.hlogo svg{width:104px}.hero .wrap{gap:var(--s3);padding-top:30px}}
+.feed summary,.cofacts summary{font-weight:600;color:var(--brand)}
+.feed .feew{margin-bottom:var(--s3)}.feed .cex{margin-top:0}
+#company .co{display:block;max-width:760px;margin-top:var(--s5)}
+.cofacts .facts{margin-bottom:var(--s3)}
 </style>
 </head>
 <body>
@@ -514,8 +530,8 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
   <nav class="menu" aria-label="Main">
    <a href="#loans"><span lang="mn">Зээл</span><span lang="en">Loans</span></a>
    <a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a>
-   <a href="#contact"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Apply</span></a>
    <a href="#eligibility"><span lang="mn">Шаардлага</span><span lang="en">Requirements</span></a>
+   <a href="#contact"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Apply</span></a>
    <a href="#faq"><span lang="mn">Асуулт</span><span lang="en">FAQ</span></a>
    </nav>
   <a class="btn b-main hcall tel" href="tel:+97677338929"><span lang="mn">Залгах: 7733-8929</span><span lang="en">Call 7733-8929</span></a>
@@ -525,11 +541,11 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
  <nav id="mnav" hidden aria-label="Mobile">
   <a href="#loans"><span lang="mn">Зээлийн бүтээгдэхүүн</span><span lang="en">Loan products</span></a>
   <a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a>
-  <a href="#contact"><span lang="mn">Зээлийн хүсэлт илгээх</span><span lang="en">Apply for a loan</span></a>
   <a href="#process"><span lang="mn">Зээл авах үе шат</span><span lang="en">How to apply</span></a>
-  <a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a>
   <a href="#eligibility"><span lang="mn">Шаардлага, бичиг баримт</span><span lang="en">Who qualifies</span></a>
   <a href="#company"><span lang="mn">Бидний тухай</span><span lang="en">About us</span></a>
+  <a href="#contact"><span lang="mn">Зээлийн хүсэлт илгээх</span><span lang="en">Apply for a loan</span></a>
+  <a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a>
  </nav>
 </header>
 
@@ -545,11 +561,12 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
     <a class="btn b-main" href="#contact"><span lang="mn">Зээлийн хүсэлт илгээх</span><span lang="en">Apply for a loan</span></a>
     <a class="btn b-ghost" href="#loans"><span lang="mn">Зээлийн төрлүүд</span><span lang="en">Loan types</span></a>
    </div>
+   <div class="hlic"><span lang="mn">СЗХ-ны тусгай зөвшөөрөл №806 · 2025 оны санхүүгийн тайлан аудитлагдсан</span><span lang="en">FRC licence No. 806 · 2025 financial statements audited</span></div>
   </div>
+  <div class="hlogo" aria-hidden="true"><svg viewBox="28 24 681 594" width="320" height="279"><defs><linearGradient id="hgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset=".35" stop-color="#e9c77b"/><stop offset=".6" stop-color="#b88a3e"/><stop offset="1" stop-color="#f3d48f"/></linearGradient></defs><g fill="url(#hgold)" stroke="url(#hgold)" stroke-width="3" stroke-linejoin="round"><polygon points="369,30 410,100 188,484 284,484 353,363 368,420 326,461 293,517 88,517"/><polygon points="353,363 321,305 424,128 703,612 623,612 404,235 357,317 425,437 368,420"/><polygon points="425,437 492,437 592,612 34,612 71,546 511,546 463,461 326,461 368,420"/></g></svg></div>
  </div>
  <div class="khee"></div>
 </section>
-<div class="licl"><div class="wrap"><span lang="mn">СЗХ-ны тусгай зөвшөөрөл №806 · 2025 оны санхүүгийн тайлан аудитлагдсан</span><span lang="en">FRC licence No. 806 · 2025 financial statements audited</span></div></div>
 
 <section class="band figband" aria-label="Key facts">
  <div class="wrap">
@@ -562,12 +579,24 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
  </div>
 </section>
 
+<section class="band" id="loans">
+ <div class="wrap">
+  <div class="head">
+   <h2><span lang="mn">Зээлийн бүтээгдэхүүн</span><span lang="en">Loan products</span></h2>
+   <p lang="mn">Зээлийн төрлөө сонгоод нөхцөлийг нь харна уу.</p>
+   <p lang="en">Pick a loan type to see its terms.</p>
+  </div>
+  <div class="prods" id="prods"></div>
+  <p class="unsure"><span lang="mn">Аль зээл танд тохирохыг мэдэхгүй байна уу? <a class="tel" href="tel:+97677338929">7733-8929</a> дугаарт залгах эсвэл <a href="https://m.me/61558760137246" target="_blank" rel="noopener">Messenger-ээр</a> бичээрэй.</span><span lang="en">Not sure which loan fits? Call <a class="tel" href="tel:+97677338929">7733-8929</a> or write to us on <a href="https://m.me/61558760137246" target="_blank" rel="noopener">Messenger</a>.</span></p>
+ </div>
+</section>
+
 <section class="band alt" id="calc">
  <div class="wrap calcw">
   <div class="cintro">
    <h2><span lang="mn">Төлбөрийн тооцоолуур</span><span lang="en">Payment calculator</span></h2>
-   <p style="margin-top:var(--s3);color:var(--mute)" lang="mn">Сарын төлбөрийн ойролцоо дүн. Таны хүүг зээлийн судалгааны үр дүнд тогтоож, эцсийн нөхцөлийг гэрээгээр баталгаажуулна.</p>
-   <p style="margin-top:var(--s3);color:var(--mute)" lang="en">A rough monthly payment. Your rate is set after we review your application, and the contract confirms the final terms.</p>
+   <p style="margin-top:var(--s3);color:var(--mute)" lang="mn">Сарын төлбөрийн ойролцоо дүн.</p>
+   <p style="margin-top:var(--s3);color:var(--mute)" lang="en">A rough monthly payment.</p>
   </div>
   <div class="calc">
    <div class="field">
@@ -598,8 +627,8 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
    </details>
    <a class="btn b-main capply" id="capply" href="#contact"><span lang="mn">Энэ нөхцөлөөр хүсэлт илгээх</span><span lang="en">Apply with these numbers</span></a>
   </div>
-  <div class="cnotes">
-   <h3><span lang="mn">Шимтгэлийн хүснэгт</span><span lang="en">All fees</span></h3>
+  <div class="cnotes"><details class="feed">
+   <summary><span lang="mn">Шимтгэл харах</span><span lang="en">See all fees</span></summary>
    <div class="feew"><table class="fees">
     <tr><td><span lang="mn">Зээл олгох шимтгэл: бизнесийн, үл хөдлөх хөрөнгө барьцаалсан, хэрэглээний, шуурхай, автомашины зээл</span><span lang="en">Arrangement fee: business, property-secured, consumer, quick and car loans</span></td><td><span lang="mn">Зээлийн дүнгийн 1%</span><span lang="en">1% of the loan</span></td></tr>
     <tr><td><span lang="mn">Зээл олгох шимтгэл: лизинг</span><span lang="en">Arrangement fee: leasing</span></td><td><span lang="mn">Шимтгэлгүй</span><span lang="en">None</span></td></tr>
@@ -607,123 +636,7 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
    </table></div>
    <p class="cex" lang="mn">Жишээ: 10 сая ₮, 12 сар, сарын 2.5% хүүтэй бол сард 974 871 ₮ төлнө. Нийт 11 698 455 ₮, дээр нь шимтгэл 100 000 ₮.</p>
    <p class="cex" lang="en">Example: 10 million ₮ over 12 months at 2.5% a month is 974 871 ₮ a month. 11 698 455 ₮ in total, plus a 100 000 ₮ fee.</p>
-  </div>
- </div>
-</section>
-
-<section class="band" id="loans">
- <div class="wrap">
-  <div class="head">
-   <h2><span lang="mn">Зээлийн бүтээгдэхүүн</span><span lang="en">Loan products</span></h2>
-   <p lang="mn">Зээлийн төрлөө сонгоод нөхцөлийг нь харна уу.</p>
-   <p lang="en">Pick a loan type to see its terms.</p>
-  </div>
-  <div class="prods" id="prods"></div>
-  <p class="unsure"><span lang="mn">Аль зээл танд тохирохыг мэдэхгүй байна уу? <a class="tel" href="tel:+97677338929">7733-8929</a> дугаарт залгах эсвэл <a href="https://m.me/61558760137246" target="_blank" rel="noopener">Messenger-ээр</a> бичээрэй.</span><span lang="en">Not sure which loan fits? Call <a class="tel" href="tel:+97677338929">7733-8929</a> or write to us on <a href="https://m.me/61558760137246" target="_blank" rel="noopener">Messenger</a>.</span></p>
-  <p class="note" lang="mn">Зээлийн жилийн бодит хүү болон бүх нөхцөлийг гэрээ байгуулахаас өмнө бичгээр танилцуулна.</p>
-  <p class="note" lang="en">The effective annual rate and all terms are given to you in writing before you sign a contract.</p>
- </div>
-</section>
-
-<section class="band" id="company">
- <div class="wrap">
-  <div class="head"><h2><span lang="mn">Бидний тухай</span><span lang="en">About us</span></h2></div>
-  <div class="why">
-   <h3><span lang="mn">Яагаад Элит</span><span lang="en">Why Elite</span></h3>
-   <div class="whyg">
-    <div class="whyc"><b><span lang="mn">СЗХ-ны тусгай зөвшөөрөл №806</span><span lang="en">FRC licence No. 806</span></b>
-     <p lang="mn">2025 оны 3 дугаар сарын 20-нд олгосон, зээлийн үйл ажиллагаа. Регистрийн дугаар 4294416.</p>
-     <p lang="en">Granted on 20 March 2025 for lending. Company register no. 4294416.</p>
-     <a href="https://www.frc.mn/#/sct/org-detail/4294416;src=nbfi" target="_blank" rel="noopener"><span lang="mn">СЗХ-ны бүртгэлд харах ↗</span><span lang="en">See it in the FRC register ↗</span></a></div>
-    <div class="whyc"><b><span lang="mn">Аудитлагдсан тайлан</span><span lang="en">Audited accounts</span></b>
-     <p lang="mn">2025 оны санхүүгийн тайланд Бэйкер Тилли Далайван Аудит ХХК хараат бус аудит хийсэн.</p>
-     <p lang="en">The 2025 financial statements were independently audited by Baker Tilly Dalaivan Audit LLC.</p></div>
-    <div class="whyc"><b><span lang="mn">Дарханд, биечлэн</span><span lang="en">In Darkhan, in person</span></b>
-     <p lang="mn">Олон улсын худалдааны төвийн өргөтгөл, 2 давхар. Даваа–Баасан 09:00–18:00.</p>
-     <p lang="en">International Trade Centre extension, 2nd floor. Mon–Fri 09:00–18:00.</p></div>
-   </div>
-  </div>
-  <div class="cophotos" hidden>
-   <figure><div class="ph"><span lang="mn">Оффисын бодит зураг</span><span lang="en">Real office photo</span></div><figcaption><span lang="mn">Манай оффис</span><span lang="en">Our office</span></figcaption></figure>
-   <figure><div class="ph"><span lang="mn">Хамт олны бодит зураг</span><span lang="en">Real team photo</span></div><figcaption><span lang="mn">Хамт олон</span><span lang="en">Our team</span></figcaption></figure>
-   <figure><div class="ph"><span lang="mn">Захирлын бодит зураг</span><span lang="en">Real photo of the director</span></div><figcaption><span lang="mn">Гүйцэтгэх захирал Э.Оюун-Эрдэнэ</span><span lang="en">E. Oyun-Erdene, Chief Executive</span></figcaption></figure>
-  </div>
-   <div class="co">
-  <div>
-   <p style="margin-top:var(--s3)" lang="mn">Элит Оюу ББСБ ХХК нь Дархан хотод төвтэй, Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй, зөвхөн зээлийн үйл ажиллагаа эрхэлдэг банк бус санхүүгийн байгууллага юм. 2025 оны 4 дүгээр сарын 7-ноос үйл ажиллагаа явуулж байна. Хувь нийлүүлсэн хөрөнгө 450 сая төгрөг. 2025 оны санхүүгийн тайланд Бэйкер Тилли Далайван Аудит ХХК хараат бус аудит хийсэн.</p>
-   <p style="margin-top:var(--s3)" lang="en">Elite Oyu NBFI LLC is a non-bank financial institution based in Darkhan, licensed by the Financial Regulatory Commission for lending only. Lending since 7 April 2025. Paid-in capital is ₮450 million. The 2025 financial statements were audited by Baker Tilly Dalaivan Audit LLC.</p>
-  </div>
-  <table class="facts">
-   <tr><td><span lang="mn">Албан ёсны нэр</span><span lang="en">Legal name</span></td><td>Элит Оюу ББСБ ХХК</td></tr>
-   <tr><td><span lang="mn">Регистрийн дугаар</span><span lang="en">Company register no.</span></td><td>4294416</td></tr>
-   <tr><td><span lang="mn">Улсын бүртгэлийн дугаар</span><span lang="en">State registration no.</span></td><td>1911071887</td></tr>
-   <tr><td><span lang="mn">Тусгай зөвшөөрөл</span><span lang="en">Licence</span></td><td><span lang="mn">СЗХ-ны 2025.03.20-ны 85 дугаар тогтоол, гэрчилгээ №806</span><span lang="en">FRC Resolution No. 85 of 20 March 2025, certificate No. 806</span></td></tr>
-   <tr><td><span lang="mn">Зөвшөөрөгдсөн үйл ажиллагаа</span><span lang="en">Permitted activity</span></td><td><span lang="mn">Зээлийн үйл ажиллагаа</span><span lang="en">Lending</span></td></tr>
-   <tr><td><span lang="mn">Удирдлага</span><span lang="en">Management</span></td><td><span lang="mn">Гүйцэтгэх захирал Э.Оюун-Эрдэнэ</span><span lang="en">E. Oyun-Erdene, Chief Executive</span></td></tr>
-   <tr><td><span lang="mn">Хувь нийлүүлсэн хөрөнгө</span><span lang="en">Paid-in capital</span></td><td><span lang="mn">450 сая ₮ (СЗХ-ны даргын 2025 оны 371 дүгээр тушаал)</span><span lang="en">₮450 million (FRC Chair Order No. 371, 2025)</span></td></tr>
-   <tr><td><span lang="mn">Төв оффис</span><span lang="en">Head office</span></td><td><span lang="mn">Дархан-Уул аймаг, Дархан сум, 12-р баг, Олон улсын худалдааны төвийн өргөтгөл, 2 давхар</span><span lang="en">International Trade Centre extension, 2nd floor, Bag 12, Darkhan sum, Darkhan-Uul</span></td></tr>
-   <tr><td><span lang="mn">Ажлын цаг</span><span lang="en">Opening hours</span></td><td><span lang="mn">Даваа–Баасан 09:00–18:00, Бямба, Ням амарна</span><span lang="en">Mon–Fri 09:00–18:00, closed Sat and Sun</span></td></tr>
-  </table>
-   </div>
-  <!-- 28: summary of the audited 2025 accounts. Stays hidden until the director approves it; fill the four figures from the audited report, then remove "hidden". -->
-  <div class="finsum" hidden>
-   <h3><span lang="mn">2025 оны санхүүгийн тайлан</span><span lang="en">2025 financial statements</span></h3>
-   <div class="fing">
-    <div><b data-fin="assets">—</b><span lang="mn">Нийт хөрөнгө</span><span lang="en">Total assets</span></div>
-    <div><b data-fin="loans">—</b><span lang="mn">Зээлийн багц</span><span lang="en">Loan portfolio</span></div>
-    <div><b data-fin="overdue">—</b><span lang="mn">Хугацаа хэтэрсэн зээлийн хувь</span><span lang="en">Overdue loans, share</span></div>
-    <div><b data-fin="equity">—</b><span lang="mn">Өөрийн хөрөнгө</span><span lang="en">Equity</span></div>
-   </div>
-   <p lang="mn">2025 оны 12 дугаар сарын 31-ний байдлаар, Бэйкер Тилли Далайван Аудит ХХК-ийн аудитлагдсан тайлангаас.</p>
-   <p lang="en">As of 31 December 2025, from the financial statements audited by Baker Tilly Dalaivan Audit LLC.</p>
-  </div>
- </div>
-</section>
-
-<section class="band alt" id="contact">
- <div class="wrap cgrid">
-  <div class="applyc">
-   <h2><span lang="mn">Зээлийн хүсэлт илгээх</span><span lang="en">Apply for a loan</span></h2>
-   <p class="lead" lang="mn">Нэр, утсаа үлдээгээрэй. Зээлийн ажилтан тантай холбогдож нөхцөлийг тайлбарлана.</p>
-   <p class="lead" lang="en">Leave your name and phone. A loan officer will contact you and explain the terms.</p>
-   <form id="f" novalidate hidden>
-    <input type="hidden" name="_subject" value="Шинэ зээлийн хүсэлт (вэбсайт)">
-    <input type="hidden" name="calc" id="fcalc">
-    <label for="nm"><span lang="mn">Нэр</span><span lang="en">Name</span><input id="nm" name="name" autocomplete="name"></label>
-    <label for="ph" class="phl"><span lang="mn">Утасны дугаар</span><span lang="en">Phone number</span><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="phh"><span class="phh" id="phh" aria-live="polite"></span></label>
-    <div class="ltf"><span class="ltl" id="ltl"><span lang="mn">Сонирхож буй зээл</span><span lang="en">Loan of interest</span></span><div class="ltc" id="ltc" role="radiogroup" aria-labelledby="ltl"></div><select id="lt" name="loan_type" tabindex="-1" aria-hidden="true"></select></div>
-    <label for="msg" class="msgl"><span><span lang="mn">Залгахаас өмнө бидэнд хэлэх зүйл</span><span lang="en">Anything to tell us before we call</span> <span class="opt"><span lang="mn">(заавал бөглөх шаардлагагүй)</span><span lang="en">(optional)</span></span></span><textarea id="msg" name="message" rows="3" maxlength="500"></textarea><span class="msgh"><span lang="mn">Регистрийн дугаар, нууц код зэрэг мэдээлэл бичихгүй байхыг зөвлөе.</span><span lang="en">Please don't write your ID number or any codes.</span></span></label>
-    <label class="chk" for="ok"><input type="checkbox" id="ok" name="consent"><span><span lang="mn">Миний илгээсэн мэдээллийг зөвхөн надтай холбогдоход ашиглахыг зөвшөөрч байна.</span><span lang="en">I agree that what I send is used only to contact me.</span> <a href="#" id="privacy"><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></a></span></label>
-    <p class="err" id="err" aria-live="polite"></p>
-    <button class="btn b-main" type="submit"><span class="sl"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Send request</span></span><span class="sg"><i></i><span lang="mn">Илгээж байна…</span><span lang="en">Sending…</span></span></button>
-    <p class="assure"><span lang="mn">Хүсэлт илгээхэд ямар нэг төлбөргүй бөгөөд зээл авах үүрэг хүлээхгүй. Таны дугаарыг зөвхөн энэ хүсэлтээр холбогдоход ашиглана.</span><span lang="en">Free, with no commitment. We use your number only to contact you about this request.</span></p>
-   </form>
-   <details class="pn" id="pn">
-    <summary><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></summary>
-    <p lang="mn">Энэ маягтаар илгээсэн нэр, утас, сонирхож буй зээл болон таны бичсэн тайлбарыг «Элит Оюу ББСБ» ХХК зөвхөн тантай холбогдож зээлийн зөвлөгөө өгөхөд ашиглана. Мэдээлэл компанийн и-мэйлд хадгалагдах бөгөөд хуульд зааснаас болон маягт хүлээн авах техникийн үйлчилгээнээс (Formspree) бусад гуравдагч этгээдэд дамжуулахгүй, задруулахгүй. Мэдээллээ устгуулах бол 7733-8929 дугаарт залгах эсвэл info@elitebbsb.mn хаягаар хүсэлт илгээнэ үү. Маягтыг Formspree үйлчилгээгээр дамжуулан хүлээн авдаг.</p>
-    <p lang="en">Elite Oyu NBFI LLC uses the name, phone, loan type and any note you send here only to contact you about a loan. They are kept in the company's email and are not passed to anyone else, except where the law requires it and the Formspree service that delivers the form. To have them deleted, call 7733-8929 or write to info@elitebbsb.mn. The form is delivered through the Formspree service.</p>
-   </details>
-   <div class="done" id="done" hidden role="status">
-    <svg class="okm" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#e5a823" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#e5a823" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <b><span lang="mn">Хүсэлт илгээгдлээ.</span><span lang="en">Request sent.</span></b>
-    <span lang="mn">Зээлийн ажилтан тантай холбогдоно.</span><span lang="en">A loan officer will contact you.</span>
-   </div>
-  </div>
-  <div class="contact">
-   <h3><span lang="mn">Шууд холбогдох</span><span lang="en">Contact us directly</span></h3>
-   <p class="open" id="open" hidden></p>
-   <div class="btns">
-    <a class="btn b-main tel" href="tel:+97677338929"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg><span lang="mn">Залгах: 7733-8929</span><span lang="en">Call 7733-8929</span></a>
-    <a class="btn b-quiet fb" href="https://m.me/61558760137246" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg><span lang="mn">Messenger-ээр бичих</span><span lang="en">Write on Messenger</span></a>
-   </div>
-   <ul>
-    <li><span lang="mn">Утас</span><span lang="en">Phone</span><span><a class="tel" href="tel:+97677338929">7733-8929</a>, <a class="tel" href="tel:+97699005416">9900-5416</a></span></li>
-    <li><span lang="mn">И-мэйл</span><span lang="en">Email</span><a href="mailto:info@elitebbsb.mn">info@elitebbsb.mn</a></li>
-    <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61558760137246" target="_blank" rel="noopener">Элит ББСБ</a></li>
-    <li><span lang="mn">Хаяг</span><span lang="en">Address</span><span><span lang="mn">Дархан, Олон улсын худалдааны төвийн өргөтгөл, 2 давхар</span><span lang="en">International Trade Centre extension, 2nd floor, Darkhan</span><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=49.4658%2C105.9705" target="_blank" rel="noopener"><span lang="mn">Google Maps-ээр харах</span><span lang="en">Open in Google Maps</span></a></span></li>
-    <li><span lang="mn">Ажлын цаг</span><span lang="en">Hours</span><span><span lang="mn">Даваа–Баасан 09:00–18:00, Бямба, Ням амарна</span><span lang="en">Mon–Fri 09:00–18:00, closed Sat and Sun</span></span></li>
-   </ul>
-  </div>
+  </details></div>
  </div>
 </section>
 
@@ -739,14 +652,7 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
  </div>
 </section>
 
-<section class="band" id="faq">
- <div class="wrap">
-  <div class="head"><h2><span lang="mn">Түгээмэл асуулт</span><span lang="en">Frequently asked questions</span></h2></div>
-  <div class="faqw" id="faqs"></div>
- </div>
-</section>
-
-<section class="band" id="eligibility">
+<section class="band alt" id="eligibility">
  <div class="wrap">
   <div class="head">
    <h2><span lang="mn">Шаардлага ба бичиг баримт</span><span lang="en">Who qualifies and what to bring</span></h2>
@@ -776,6 +682,112 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
  </div>
 </section>
 
+<section class="band" id="company">
+ <div class="wrap">
+  <div class="head"><h2><span lang="mn">Бидний тухай</span><span lang="en">About us</span></h2></div>
+  <div class="why">
+   <h3><span lang="mn">Яагаад Элит</span><span lang="en">Why Elite</span></h3>
+   <div class="whyg">
+    <div class="whyc"><b><span lang="mn">СЗХ-ны тусгай зөвшөөрөл №806</span><span lang="en">FRC licence No. 806</span></b>
+     <p lang="mn">2025 оны 3 дугаар сарын 20-нд олгосон, зээлийн үйл ажиллагаа. Регистрийн дугаар 4294416.</p>
+     <p lang="en">Granted on 20 March 2025 for lending. Company register no. 4294416.</p>
+     <a href="https://www.frc.mn/#/sct/org-detail/4294416;src=nbfi" target="_blank" rel="noopener"><span lang="mn">СЗХ-ны бүртгэлд харах ↗</span><span lang="en">See it in the FRC register ↗</span></a></div>
+    <div class="whyc"><b><span lang="mn">Аудитлагдсан тайлан</span><span lang="en">Audited accounts</span></b>
+     <p lang="mn">2025 оны санхүүгийн тайланд Бэйкер Тилли Далайван Аудит ХХК хараат бус аудит хийсэн.</p>
+     <p lang="en">The 2025 financial statements were independently audited by Baker Tilly Dalaivan Audit LLC.</p></div>
+    <div class="whyc"><b><span lang="mn">Дарханд, биечлэн</span><span lang="en">In Darkhan, in person</span></b>
+     <p lang="mn">Олон улсын худалдааны төвийн өргөтгөл, 2 давхар. Даваа–Баасан 09:00–18:00.</p>
+     <p lang="en">International Trade Centre extension, 2nd floor. Mon–Fri 09:00–18:00.</p></div>
+   </div>
+  </div>
+  <div class="cophotos" hidden>
+   <figure><div class="ph"><span lang="mn">Оффисын бодит зураг</span><span lang="en">Real office photo</span></div><figcaption><span lang="mn">Манай оффис</span><span lang="en">Our office</span></figcaption></figure>
+   <figure><div class="ph"><span lang="mn">Хамт олны бодит зураг</span><span lang="en">Real team photo</span></div><figcaption><span lang="mn">Хамт олон</span><span lang="en">Our team</span></figcaption></figure>
+   <figure><div class="ph"><span lang="mn">Захирлын бодит зураг</span><span lang="en">Real photo of the director</span></div><figcaption><span lang="mn">Гүйцэтгэх захирал Э.Оюун-Эрдэнэ</span><span lang="en">E. Oyun-Erdene, Chief Executive</span></figcaption></figure>
+  </div>
+   <div class="co">
+  <details class="cofacts"><summary><span lang="mn">Дэлгэрэнгүй мэдээлэл</span><span lang="en">Company details</span></summary>
+  <table class="facts">
+   <tr><td><span lang="mn">Албан ёсны нэр</span><span lang="en">Legal name</span></td><td>Элит Оюу ББСБ ХХК</td></tr>
+   <tr><td><span lang="mn">Регистрийн дугаар</span><span lang="en">Company register no.</span></td><td>4294416</td></tr>
+   <tr><td><span lang="mn">Улсын бүртгэлийн дугаар</span><span lang="en">State registration no.</span></td><td>1911071887</td></tr>
+   <tr><td><span lang="mn">Тусгай зөвшөөрөл</span><span lang="en">Licence</span></td><td><span lang="mn">СЗХ-ны 2025.03.20-ны 85 дугаар тогтоол, гэрчилгээ №806</span><span lang="en">FRC Resolution No. 85 of 20 March 2025, certificate No. 806</span></td></tr>
+   <tr><td><span lang="mn">Зөвшөөрөгдсөн үйл ажиллагаа</span><span lang="en">Permitted activity</span></td><td><span lang="mn">Зээлийн үйл ажиллагаа</span><span lang="en">Lending</span></td></tr>
+   <tr><td><span lang="mn">Удирдлага</span><span lang="en">Management</span></td><td><span lang="mn">Гүйцэтгэх захирал Э.Оюун-Эрдэнэ</span><span lang="en">E. Oyun-Erdene, Chief Executive</span></td></tr>
+   <tr><td><span lang="mn">Хувь нийлүүлсэн хөрөнгө</span><span lang="en">Paid-in capital</span></td><td><span lang="mn">450 сая ₮ (СЗХ-ны даргын 2025 оны 371 дүгээр тушаал)</span><span lang="en">₮450 million (FRC Chair Order No. 371, 2025)</span></td></tr>
+   <tr><td><span lang="mn">Төв оффис</span><span lang="en">Head office</span></td><td><span lang="mn">Дархан-Уул аймаг, Дархан сум, 12-р баг, Олон улсын худалдааны төвийн өргөтгөл, 2 давхар</span><span lang="en">International Trade Centre extension, 2nd floor, Bag 12, Darkhan sum, Darkhan-Uul</span></td></tr>
+   <tr><td><span lang="mn">Ажлын цаг</span><span lang="en">Opening hours</span></td><td><span lang="mn">Даваа–Баасан 09:00–18:00, Бямба, Ням амарна</span><span lang="en">Mon–Fri 09:00–18:00, closed Sat and Sun</span></td></tr>
+  </table></details>
+   </div>
+  <!-- 28: summary of the audited 2025 accounts. Stays hidden until the director approves it; fill the four figures from the audited report, then remove "hidden". -->
+  <div class="finsum" hidden>
+   <h3><span lang="mn">2025 оны санхүүгийн тайлан</span><span lang="en">2025 financial statements</span></h3>
+   <div class="fing">
+    <div><b data-fin="assets">—</b><span lang="mn">Нийт хөрөнгө</span><span lang="en">Total assets</span></div>
+    <div><b data-fin="loans">—</b><span lang="mn">Зээлийн багц</span><span lang="en">Loan portfolio</span></div>
+    <div><b data-fin="overdue">—</b><span lang="mn">Хугацаа хэтэрсэн зээлийн хувь</span><span lang="en">Overdue loans, share</span></div>
+    <div><b data-fin="equity">—</b><span lang="mn">Өөрийн хөрөнгө</span><span lang="en">Equity</span></div>
+   </div>
+   <p lang="mn">2025 оны 12 дугаар сарын 31-ний байдлаар, Бэйкер Тилли Далайван Аудит ХХК-ийн аудитлагдсан тайлангаас.</p>
+   <p lang="en">As of 31 December 2025, from the financial statements audited by Baker Tilly Dalaivan Audit LLC.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="contact">
+ <div class="wrap cgrid">
+  <div class="applyc">
+   <h2><span lang="mn">Зээлийн хүсэлт илгээх</span><span lang="en">Apply for a loan</span></h2>
+   <p class="lead" lang="mn">Нэр, утсаа үлдээгээрэй. Зээлийн ажилтан тантай холбогдож нөхцөлийг тайлбарлана.</p>
+   <p class="lead" lang="en">Leave your name and phone. A loan officer will contact you and explain the terms.</p>
+   <form id="f" novalidate hidden>
+    <input type="hidden" name="_subject" value="Шинэ зээлийн хүсэлт (вэбсайт)">
+    <input type="hidden" name="calc" id="fcalc">
+    <label for="nm"><span lang="mn">Нэр</span><span lang="en">Name</span><input id="nm" name="name" autocomplete="name"></label>
+    <label for="ph" class="phl"><span lang="mn">Утасны дугаар</span><span lang="en">Phone number</span><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="phh"><span class="phh" id="phh" aria-live="polite"></span></label>
+    <div class="ltf"><span class="ltl" id="ltl"><span lang="mn">Сонирхож буй зээл</span><span lang="en">Loan of interest</span></span><div class="ltc" id="ltc" role="radiogroup" aria-labelledby="ltl"></div><select id="lt" name="loan_type" tabindex="-1" aria-hidden="true"></select></div>
+    <label for="msg" class="msgl"><span><span lang="mn">Залгахаас өмнө бидэнд хэлэх зүйл</span><span lang="en">Anything to tell us before we call</span> <span class="opt"><span lang="mn">(заавал бөглөх шаардлагагүй)</span><span lang="en">(optional)</span></span></span><textarea id="msg" name="message" rows="3" maxlength="500"></textarea><span class="msgh"><span lang="mn">Бид танд өөрийн регистрийн дугаар, нууц код зэрэг мэдээлэл бичихгүй байхыг зөвлөж байна.</span><span lang="en">We advise you not to write your ID number or any codes.</span></span></label>
+    <label class="chk" for="ok"><input type="checkbox" id="ok" name="consent"><span><span lang="mn">Миний илгээсэн мэдээллийг зөвхөн надтай холбогдоход ашиглахыг зөвшөөрч байна.</span><span lang="en">I agree that what I send is used only to contact me.</span> <a href="#" id="privacy"><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></a></span></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="btn b-main" type="submit"><span class="sl"><span lang="mn">Хүсэлт илгээх</span><span lang="en">Send request</span></span><span class="sg"><i></i><span lang="mn">Илгээж байна…</span><span lang="en">Sending…</span></span></button>
+    <p class="assure"><span lang="mn">Хүсэлт илгээхэд ямар нэг төлбөргүй бөгөөд зээл авах үүрэг хүлээхгүй. Таны дугаарыг зөвхөн энэ хүсэлтээр холбогдоход ашиглана.</span><span lang="en">Free, with no commitment. We use your number only to contact you about this request.</span></p>
+   </form>
+   <details class="pn" id="pn">
+    <summary><span lang="mn">Нууцлалын бодлого</span><span lang="en">Privacy notice</span></summary>
+    <p lang="mn">Энэ маягтаар илгээсэн нэр, утас, сонирхож буй зээл болон таны бичсэн тайлбарыг «Элит Оюу ББСБ» ХХК зөвхөн тантай холбогдож зээлийн зөвлөгөө өгөхөд ашиглана. Мэдээлэл компанийн и-мэйлд хадгалагдах бөгөөд хуульд зааснаас болон маягт хүлээн авах техникийн үйлчилгээнээс (Formspree) бусад гуравдагч этгээдэд дамжуулахгүй, задруулахгүй. Мэдээллээ устгуулах бол 7733-8929 дугаарт залгах эсвэл info@elitebbsb.mn хаягаар хүсэлт илгээнэ үү. Маягтыг Formspree үйлчилгээгээр дамжуулан хүлээн авдаг.</p>
+    <p lang="en">Elite Oyu NBFI LLC uses the name, phone, loan type and any note you send here only to contact you about a loan. They are kept in the company's email and are not passed to anyone else, except where the law requires it and the Formspree service that delivers the form. To have them deleted, call 7733-8929 or write to info@elitebbsb.mn. The form is delivered through the Formspree service.</p>
+   </details>
+   <div class="done" id="done" hidden role="status">
+    <svg class="okm" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#e5a823" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#e5a823" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b><span lang="mn">Хүсэлт илгээгдлээ.</span><span lang="en">Request sent.</span></b>
+    <span lang="mn">Зээлийн ажилтан тантай холбогдоно.</span><span lang="en">A loan officer will contact you.</span>
+   </div>
+  </div>
+  <div class="contact">
+   <h3><span lang="mn">Шууд холбогдох</span><span lang="en">Contact us directly</span></h3>
+   <p class="open" id="open" hidden></p>
+   <div class="btns">
+    <a class="btn b-main tel" href="tel:+97677338929"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg><span lang="mn">Залгах: 7733-8929</span><span lang="en">Call 7733-8929</span></a>
+    <a class="btn b-quiet fb" href="https://m.me/61558760137246" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg><span lang="mn">Messenger-ээр бичих</span><span lang="en">Write on Messenger</span></a>
+   </div>
+   <ul>
+    <li><span lang="mn">Утас</span><span lang="en">Phone</span><span><a class="tel" href="tel:+97677338929">7733-8929</a>, <a class="tel" href="tel:+97699005416">9900-5416</a></span></li>
+    <li><span lang="mn">И-мэйл</span><span lang="en">Email</span><a href="mailto:info@elitebbsb.mn">info@elitebbsb.mn</a></li>
+    <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61558760137246" target="_blank" rel="noopener">Элит ББСБ</a></li>
+    <li><span lang="mn">Хаяг</span><span lang="en">Address</span><span><span lang="mn">Дархан, Олон улсын худалдааны төвийн өргөтгөл, 2 давхар</span><span lang="en">International Trade Centre extension, 2nd floor, Darkhan</span><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=49.4658%2C105.9705" target="_blank" rel="noopener"><span lang="mn">Google Maps-аас харах</span><span lang="en">Open in Google Maps</span></a></span></li>
+    <li><span lang="mn">Ажлын цаг</span><span lang="en">Hours</span><span><span lang="mn">Даваа–Баасан 09:00–18:00, Бямба, Ням амарна</span><span lang="en">Mon–Fri 09:00–18:00, closed Sat and Sun</span></span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <div class="head"><h2><span lang="mn">Түгээмэл асуулт</span><span lang="en">Frequently asked questions</span></h2></div>
+  <div class="faqw" id="faqs"></div>
+ </div>
+</section>
+
 </main>
 <div class="inst" id="inst" hidden role="region" aria-label="App">
  <img src="/icon-192.png" alt="" width="40" height="40">
@@ -794,8 +806,8 @@ html{scroll-padding-top:calc(var(--hdh,94px) + 16px)}
    </div>
    <div><h4 lang="mn">Зээл</h4><h4 lang="en">Loans</h4><ul id="flinks"></ul></div>
    <div><h4 lang="mn">Мэдээлэл</h4><h4 lang="en">Information</h4><ul>
-    <li><a href="#process"><span lang="mn">Зээл авах үе шат</span><span lang="en">How to apply</span></a></li>
     <li><a href="#calc"><span lang="mn">Тооцоолуур</span><span lang="en">Calculator</span></a></li>
+    <li><a href="#process"><span lang="mn">Зээл авах үе шат</span><span lang="en">How to apply</span></a></li>
     <li><a href="#company"><span lang="mn">Бидний тухай</span><span lang="en">About us</span></a></li>
     <li><a href="#faq"><span lang="mn">Түгээмэл асуулт</span><span lang="en">FAQ</span></a></li>
    </ul></div>
